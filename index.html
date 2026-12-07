@@ -149,7 +149,9 @@ window.SITE_CONFIG = {
     feraDiscount: 0.18,              // FERA: 18% off energy charges
     baseServicesPerDay: { standard: 0.79343, care: 0.19713, fera: 0.39688 },  // fixed daily charge; solar does not reduce it
     baselineKwh130: 390,             // approx. 130% of a typical San Diego baseline, kWh/month. Confirm with SDG&E's baseline calculator.
-    rateGrowth: 0.0464,              // average annual increase in SDG&E rates, 2006-2024 (CPUC data). Shown only when the visitor picks it.
+    rateGrowth: 0.070,               // SDG&E residential average rate rose 97% Jan 2016 to 2026 (CPUC Public Advocates Office Q2 2026 rates report) = 7.0% a year. Always applied.
+    degradation: 0.005,              // assumed panel output loss per year
+    horizonYears: 10,                // long-term figure covers 10 years, the same span as the rate history it is based on
     paybackMaxYears: 25,
     minSavingsForPayback: 25,
     billMin: 50, billMax: 600, billDefault: 250
@@ -1091,6 +1093,15 @@ footer p + p{margin-top:12px}
           </div>
         </fieldset>
         <fieldset class="field">
+          <legend>Which way would the panels face?</legend>
+          <div class="seg">
+            <input type="radio" name="face" id="fc-s" value="south" checked><label for="fc-s">South</label>
+            <input type="radio" name="face" id="fc-w" value="west"><label for="fc-w">West</label>
+            <input type="radio" name="face" id="fc-e" value="east"><label for="fc-e">East</label>
+          </div>
+          <p class="fine">Not sure? Pick the direction your balcony, patio or yard faces.</p>
+        </fieldset>
+        <fieldset class="field">
           <legend>Bill discount</legend>
           <div class="seg">
             <input type="radio" name="disc" id="dc-0" value="none" checked><label for="dc-0">None</label>
@@ -1098,14 +1109,6 @@ footer p + p{margin-top:12px}
             <input type="radio" name="disc" id="dc-2" value="fera"><label for="dc-2">FERA</label>
           </div>
           <p class="fine">Not sure of your plan or discount? Both are printed on your SDG&amp;E bill.</p>
-        </fieldset>
-        <fieldset class="field">
-          <legend>Future rates</legend>
-          <div class="seg">
-            <input type="radio" name="esc" id="es-0" value="0" checked><label for="es-0">Flat rates</label>
-            <input type="radio" name="esc" id="es-1" value="1"><label for="es-1">Rates rise 4.64% a year</label>
-          </div>
-          <p class="fine">Rates have gone up on average over time, but they can also fall.</p>
         </fieldset>
       </form>
       <div class="calc-out" id="calcOut" aria-live="polite"><p class="calc-msg">Loading the estimate&hellip;</p></div>
@@ -1666,7 +1669,8 @@ footer p + p{margin-top:12px}
     if (!M) return;
     var out = $("#calcOut");
     var space = radio("space"), batt = 0, disc = radio("disc");
-    var setup = M.setups.stand, sizeId = "ms-1200";
+    var face = radio("face") || "south";
+    var setup = M.setups["stand-" + face], sizeId = "ms-1200";
     var l = lineById["mango-s"], z = sizeById[sizeId];
     // Find the usage level whose estimated bill matches the slider (linear between levels)
     var bills = M.levels.map(function(_, i){ return monthlyBill(i, plan, disc); });
@@ -1689,16 +1693,14 @@ footer p + p{margin-top:12px}
     var usedShare = directUsed / setup.prodKwh;
     var opt = batt ? batteryOpt(l, batt) : null;
     var cost = z.price + (opt ? opt.price : 0);
-    var pb = sav >= K.minSavingsForPayback ? cost / sav : Infinity;
-    var growth = radio("esc") === "1" ? K.rateGrowth : 0, growBlock = "";
-    if (growth > 0 && sav > 0) {
-      var tenG = sav * (Math.pow(1 + growth, 10) - 1) / growth, twentyFiveG = sav * (Math.pow(1 + growth, 25) - 1) / growth;
-      var pbG = Math.log(1 + cost * growth / sav) / Math.log(1 + growth);
-      growBlock = '<div class="grow"><p class="label">If rates rise 4.64% a year</p>' +
-        '<p class="sub">About ' + money(tenG) + ' saved over 10 years (' + money(sav * 10) + ' at flat rates), and about ' + money(twentyFiveG) + ' over 25 years (' + money(sav * 25) + ' flat).</p>' +
-        '<p class="sub">Pays for itself in about ' + Math.round(pbG) + ' years, compared with ' + (pb <= K.paybackMaxYears ? Math.round(pb) + ' years' : 'a longer time') + ' at flat rates.</p>' +
-        '<p class="fine">Assumes SDG&amp;E rates rise 4.64% a year, the average increase from 2006 to 2024 (CPUC data). Rates can also fall, and your results will differ.</p></div>';
+    // Rates rise every year (SDG&E 10-year average); panel output declines slowly with age.
+    var g = K.rateGrowth, d = K.degradation, yrs = K.horizonYears, cum = 0, pb = Infinity, ten = 0;
+    for (var y = 0; y < yrs; y++) {
+      var yearSav = sav * Math.pow(1 + g, y) * Math.pow(1 - d, y);
+      if (pb === Infinity && sav >= K.minSavingsForPayback && cum + yearSav >= cost) pb = y + (cost - cum) / yearSav;
+      cum += yearSav; if (y === 9) ten = cum;
     }
+    var prodYear = setup.prodKwh, prodDay = prodYear / 365;
     var spaceLabel = { balcony: "balcony", roof: "flat roof", patio: "patio or yard" }[space] || space;
 
     $("#billKwh").textContent = "About " + (Math.round(kwhMonth / 10) * 10).toLocaleString("en-US") + " kWh a month on " + plan.label;
@@ -1714,16 +1716,21 @@ footer p + p{margin-top:12px}
     out.innerHTML =
       '<p class="label">Your estimated savings</p>' +
       '<p class="big">About ' + money(sav) + '<span class="per"> a year</span></p>' +
-      '<p class="sub">About ' + money(sav / 12) + ' a month, with each kWh of solar worth about ' + Math.round(perKwh * 100) + '&cent; on ' + esc(plan.label) + '.</p>' +
+      '<p class="sub">About ' + money(sav / 12) + ' a month to start, with each kWh of solar worth about ' + Math.round(perKwh * 100) + '&cent; on ' + esc(plan.label) + ' today.</p>' +
       (pb <= K.paybackMaxYears
-        ? '<p class="payback"><b>Pays for itself in about ' + Math.round(pb) + ' years</b><span>' + money(cost) + ' kit' + (opt ? ' with ' + batt + ' kWh battery' : '') + '</span></p>'
+        ? '<p class="payback"><b>Pays for itself in about ' + Math.max(1, Math.round(pb)) + ' years</b><span>' + money(cost) + ' kit</span></p>'
         : '<p class="payback"><b>Payback would be long at this bill size</b><span>A compatibility review can tell you if it\'s worth it</span></p>') +
-      growBlock + notes + '<hr>' +
+      '<div class="grow"><p class="label">Over ' + yrs + ' years</p>' +
+        '<p class="big" style="font-size:1.6rem">About ' + money(cum) + '</p>' +
+        '<p class="sub">With SDG&amp;E rates rising ' + (g * 100).toFixed(1) + '% a year, their average over the past 10 years. The microinverters are warranted for 25 years.</p></div>' +
+      '<p class="note">Your panels: about ' + prodDay.toFixed(1) + ' kWh a day on average, ' + Math.round(prodYear).toLocaleString("en-US") + ' kWh a year, facing ' + face + '. Mango Power estimates about 6 kWh a day with 5 hours of full sun.</p>' +
+      '<p class="note">Mango Power advertises about $420 a year and $10,000+ over the system&#39;s life, based on power at 18&cent; per kWh, a typical U.S. price. SDG&amp;E&#39;s average residential rate is about 45&cent;, so the same solar saves more here.</p>' +
+      notes + '<hr>' +
       '<div class="rec"><div><p class="label">Your best match for a ' + spaceLabel + '</p><b>' + esc(l.name) + " " + z.label + (opt ? " + " + batt + " kWh battery" : "") + '</b></div>' +
       '<button type="button" class="btn btn-sun" id="pickRec">See the kit</button></div>' +
       '<a class="btn btn-ghost js-sms calc-text" href="' + smsHref("Hi Terrace Solar, my SDG&E bill is about " + money(bill) + " a month on " + plan.label + ". Your calculator estimated about " + money(sav) + " a year in savings. Can you confirm it for my home?") + '">Text me a personal estimate</a>' +
-      '<p class="fine">Estimate only, not actual savings. Based on a typical San Diego year of sun with panels on their stands facing south or west, SDG&amp;E ' + esc(plan.label) + ' published rate tables, and a typical daily usage pattern for your bill. Your results depend on sun, shade, placement, when you use power and your plan. Rates are the SDG&amp;E published energy prices. If your generation comes from San Diego Community Power or Clean Energy Alliance, your total price will differ. Price before tax and delivery.</p>';
-    $$(".kit-est").forEach(function(el){ el.textContent = sav > 0 ? "Estimated bill savings: about " + money(sav / 12) + " a month on a " + money(bill) + " bill (" + plan.label + ")." : "See your estimated bill savings in the calculator above."; });
+      '<p class="fine">Estimate only, not actual savings. Based on a typical San Diego year of sun with the four panels on their 30-degree stands facing ' + face + ', Mango Power&#39;s published microinverter specs, SDG&amp;E ' + esc(plan.label) + ' published rate tables, and a typical daily usage pattern for your bill. Assumes SDG&amp;E rates keep rising ' + (g * 100).toFixed(1) + '% a year, their average over the past 10 years (the residential average rate rose 97% from January 2016 to 2026, per the CPUC Public Advocates Office), and panel output declining ' + (d * 100).toFixed(1) + '% a year. Rates can also rise more slowly or fall. Your results depend on sun, shade, placement, when you use power and your plan. Rates are the SDG&amp;E published energy prices. If your generation comes from San Diego Community Power or Clean Energy Alliance, your total price will differ. Price before tax and delivery.</p>';
+    $$(".kit-est").forEach(function(el){ el.textContent = sav > 0 ? "Estimated bill savings: about " + money(sav / 12) + " a month to start on a " + money(bill) + " bill (" + plan.label + "), about " + money(cum) + " over " + yrs + " years." : "See your estimated bill savings in the calculator above."; });
     $("#pickRec").addEventListener("click", function(){
       state.line = "mango-s"; state.size["mango-s"] = sizeId; kitPicked = true; refresh();
       $("#kits").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });

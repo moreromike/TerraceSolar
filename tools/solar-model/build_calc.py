@@ -19,11 +19,15 @@ import numpy as np
 import build_model as bm
 
 LEVELS_KWH = [120, 160, 200, 250, 300, 375, 450, 550, 650, 800, 950, 1100, 1300, 1500]  # monthly household use
-SETUPS = {  # space -> (kW, tilt key); results average south- and west-facing
-    # Mango Power S 1,200 W kit: four 300 W panels on their angled stands (modeled at 30 degrees)
-    "stand": (1.2, "stand"),
-}
-FACES = ["south", "west"]
+# Mango Power S 1,200 W kit: four 300 W panels on their angled stands (modeled at 30 degrees).
+# Mango-consistent assumptions: 97% CEC microinverter efficiency, AC output capped at 4 x 280 VA = 1.12 kW,
+# 10% system losses (panel-level MPPT, short AC run; PVWatts default is 14%).
+KIT_KW = 1.2
+AC_CAP_KW = 1.12
+FACES = ["south", "west", "east"]
+SETUPS = {"stand-" + f: (KIT_KW, "stand") for f in FACES}
+bm.LOSSES = 10.0
+bm.INV_EFF = 0.97
 BATTS = [0]  # the Mango Power S kit has no paired battery
 
 
@@ -68,9 +72,9 @@ def main(weather_dir, out_path):
     base_month = base.sum() / 12.0
     prod_kw = {}
     for space, (kw, tilt) in SETUPS.items():
-        for face in FACES:
-            prod_kw[(space, face)] = bm.per_kw_ac(f"{weather_dir}/{bm.WEATHER['coastal']}", bm.TILTS[tilt], bm.AZIMUTHS[face], start_std)
-    out = {"version": "2026-12-07", "groups": keys, "levels": LEVELS_KWH, "batts": BATTS,
+        face = space.split("-")[1]
+        prod_kw[space] = bm.per_kw_ac(f"{weather_dir}/{bm.WEATHER['coastal']}", bm.TILTS[tilt], bm.AZIMUTHS[face], start_std)
+    out = {"version": "2026-12-07b", "groups": keys, "levels": LEVELS_KWH, "batts": BATTS,
            "weather": "CEC CZ2010 Climate Zone 7, San Diego Lindbergh Field", "faces": FACES,
            "load": [], "setups": {}}
     for lvl in LEVELS_KWH:
@@ -83,16 +87,13 @@ def main(weather_dir, out_path):
             per_level = []
             for lvl in LEVELS_KWH:
                 load = base * (lvl / base_month)
-                acc = np.zeros(len(keys))
-                for face in FACES:
-                    prod = prod_kw[(space, face)] * kw
-                    use = np.minimum(prod, load)
-                    fb = battery_sim(prod, load, use, b, kw, hour)
-                    avoided = use + fb
-                    acc += np.array([avoided[grp == k].sum() for k in keys])
-                per_level.append([round(float(v / len(FACES)), 1) for v in acc])
+                prod = np.minimum(prod_kw[space] * kw, AC_CAP_KW)
+                use = np.minimum(prod, load)
+                fb = battery_sim(prod, load, use, b, kw, hour)
+                avoided = use + fb
+                per_level.append([round(float(avoided[grp == k].sum()), 1) for k in keys])
             rows[str(b)] = per_level
-        prod_total = round(float(np.mean([prod_kw[(space, f)].sum() * kw for f in FACES])))
+        prod_total = round(float(np.minimum(prod_kw[space] * kw, AC_CAP_KW).sum()))
         out["setups"][space] = {"kw": kw, "tilt": tilt, "prodKwh": prod_total, "avoid": rows}
         print(space, "production", prod_total, file=sys.stderr)
     with open(out_path, "w") as f:

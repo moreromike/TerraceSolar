@@ -27,5 +27,8 @@ sheets were used for product names and specs only. No cost figure appears anywhe
 - Hero video and poster were generated for the old product and show panels on a deck railing.
   The how-it-works illustration also shows railing panels. Replace with Mango-style ground/patio imagery.
 - Product photos are hotlinked from Mango Power's Shopify CDN. Get written permission and copies to host locally.
-- Savings calculator now models 1.2 kW on 30-degree stands (south/west average, San Diego CZ7):
-  about 1,864 kWh a year. AC output is 4 x 280 VA, so real output may be slightly lower at peak.
+- Savings calculator (2026-12-07): 1.2 kW on 30-degree stands, per facing direction (south 2,130 / west 1,814 / east 1,688 kWh a year),
+  using Mango's 97% CEC microinverter efficiency, a 1.12 kW AC cap (4 x 280 VA) and 10% system losses. South works out to 5.8 kWh a day,
+  in line with Mango's "about 6 kWh a day with 5 peak sun hours." Savings always include SDG&E rates rising 7.0% a year
+  (residential average rate up 97% Jan 2016 to 2026, CPUC Public Advocates Office Q2 2026 rates report) and 0.5%/yr panel degradation.
+  Long-term figure covers 10 years. Mango's "$420 a year / $10,000+ lifetime" uses $0.18/kWh and is shown only as a labeled comparison.
