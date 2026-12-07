@@ -160,7 +160,7 @@ window.SITE_CONFIG = {
 
   images: {
     // Paste image URLs here. Empty = a labeled placeholder shows instead.
-    "reveal-panels": "https://cdn.shopify.com/s/files/1/0673/9420/8058/files/5_f069a68e-c8d3-41a4-851d-c46c6887f90a.jpg?width=1200",
+    "reveal-panels": "https://www.mangopower.com/cdn/shop/files/PIPV-920x1100.jpg?width=1100",
     "reveal-inverter": "https://cdn.shopify.com/s/files/1/0673/9420/8058/files/4_3a1e99cd-a6ce-4497-a699-113c3f16d7ce.png?width=1000",
     "reveal-meter": "https://cdn.shopify.com/s/files/1/0673/9420/8058/files/Gateway-_-02.jpg?width=1000",
     "reveal-app": "https://cdn.shopify.com/s/files/1/0673/9420/8058/files/97.jpg?width=1200",
@@ -352,6 +352,7 @@ ul,ol{text-wrap:pretty}
 .reveal-item{display:grid;gap:28px;padding:32px 0 56px}
 .reveal-fig{aspect-ratio:1/1;width:100%;max-width:560px;margin:0 auto;border-radius:var(--radius-lg);overflow:hidden;background:#fff}
 .reveal-fig .ph-img{object-fit:contain}
+.reveal-fig[data-img="reveal-panels"] .ph-img{object-fit:cover;object-position:50% 65%}
 .reveal-copy h3{font-size:clamp(1.8rem,3.6vw,2.9rem);letter-spacing:-0.025em;line-height:1.08}
 .reveal-copy p{color:#B8C0CC;margin-top:16px;max-width:38ch;font-size:1.1rem}
 .spec{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
@@ -378,6 +379,7 @@ ul,ol{text-wrap:pretty}
   -webkit-mask-composite:source-in;
   mask-image:linear-gradient(to right,transparent 0,#000 3%,#000 97%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 7%,#000 93%,transparent 100%);
   mask-composite:intersect}
+.art-how img,:root .art-how img{mix-blend-mode:normal!important;-webkit-mask-image:none!important;mask-image:none!important;border-radius:var(--radius-lg)}
 .art figcaption{text-align:center;color:var(--muted);font-size:.86rem;line-height:1.5;max-width:62ch;margin:10px auto 0}
 .art-daytime{max-width:980px}
 .art-labels{display:grid;grid-template-columns:648fr 472fr 416fr;text-align:center;font-family:var(--display);font-weight:600;letter-spacing:-0.015em;font-size:clamp(.82rem,1.7vw,1.15rem);line-height:1.25;margin-top:-4px;gap:8px}
@@ -589,6 +591,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 .opt-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .opt > p{color:var(--muted)}
 .thanks{color:var(--ok,#1F7A4D);font-weight:600;font-size:.95rem}
+.local-note{margin-top:14px;color:#E6E8EC;font-weight:600;font-size:1rem}
 .btn svg{width:1.15em;height:1.15em;flex:none}
 .hero-price{margin-top:18px;color:rgba(255,255,255,.92);font-weight:600;font-size:1rem}
 .price-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
@@ -959,7 +962,7 @@ footer p + p{margin-top:12px}
     <div class="reveal-stage">
       <div class="wrap">
         <article class="reveal-item is-active">
-          <div class="reveal-fig" data-img="reveal-panels" data-label="Photo: a Mango Power S solar panel on its angled stand"></div>
+          <div class="reveal-fig" data-img="reveal-panels" data-label="Photo: four Mango Power S solar panels on their stands on a patio"></div>
           <div class="reveal-copy">
             <p class="kicker">Panels</p>
             <h3>Four panels on their own stands.</h3>
@@ -1027,9 +1030,6 @@ footer p + p{margin-top:12px}
       <div class="cert-grid" id="certList"></div>
       <p class="fine cert-src">Source: <a href="https://www.mangopower.com/blogs/news/mango-power-s-pro-ul-3700-certification" target="_blank" rel="noopener">Mango Power S Pro achieves UL 3700 certification (Mango Power, September 17, 2026)</a>. The certification record is listed under Mango Power Tech Inc. in Intertek's directory.</p>
     </div>
-    <div class="badges" id="badges">
-      <div class="badge"><i aria-hidden="true">SD</i>Local San Diego business</div>
-    </div>
   </div>
 </section>
 
@@ -1040,7 +1040,7 @@ footer p + p{margin-top:12px}
       <p class="kicker">How it works</p>
       <h2>Three steps. No roof required.</h2>
     </div>
-    <figure class="art art-how"><img src="assets/img/graphics/how-it-works-1536.webp" srcset="assets/img/graphics/how-it-works-900.webp 900w, assets/img/graphics/how-it-works-1536.webp 1536w" sizes="(min-width:1120px) 1000px, 100vw" width="1536" height="740" alt="Illustration of plug-in solar panels capturing sunlight, supplying power to the home, with energy monitoring at the electrical panel." loading="lazy" decoding="async"><figcaption>Illustration only. Equipment and electrical setup depend on your home.</figcaption></figure>
+    <figure class="art art-how"><img src="assets/img/graphics/how-it-works-1536.webp" srcset="assets/img/graphics/how-it-works-900.webp 900w, assets/img/graphics/how-it-works-1536.webp 1536w" sizes="(min-width:1120px) 1000px, 100vw" width="1536" height="742" alt="How the Mango Power S system works: 1, mount the four solar panels on their stands; 2, a Mango Power S Pro microinverter sits behind each panel; 3, plug the 4-in-1 AC cable into an outdoor outlet; 4, monitor with the Smart Gateway Lite at the electrical panel and the app on your phone." loading="lazy" decoding="async"><figcaption>Illustration only. Equipment and electrical setup depend on your home.</figcaption></figure>
     <ol class="steps">
       <li class="step">
         <div class="step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="11" rx="1.5"/><path d="M9 4v11M15 4v11M3 9.5h18M8 21l2-6M16 21l-2-6"/></svg></div>
@@ -1169,18 +1169,14 @@ footer p + p{margin-top:12px}
         <div class="box"><h4>What you'll need</h4><ul><li>A spot that gets several hours of direct sun</li><li>An outdoor outlet nearby</li><li>2.4 GHz Wi-Fi for the app</li><li>Access to your electrical panel for the gateway sensors</li></ul></div>
       </div>
       <div class="opt" id="installInterest">
-        <div class="opt-top"><h3>Want installation help?</h3><span class="tag">Tell us</span></div>
-        <p>We&#39;re considering adding professional installation in San Diego County. It isn&#39;t offered yet. If you&#39;d want it, let us know and we&#39;ll tell you if it becomes available.</p>
-        <ul>
-          <li>No cost or commitment to ask</li>
-          <li>Helps us decide whether to offer it</li>
-          <li>Terrace Solar is not a licensed contractor</li>
-        </ul>
+        <div class="opt-top"><h3>Request installation help</h3></div>
+        <p>Prefer a hand with setup? Turn this on and we&#39;ll reach out with options when we follow up on your order or review.</p>
         <label class="switch" for="installReq" style="margin-top:6px;padding-top:18px;border-top:1px solid var(--line)">
-          <span><b>I&#39;d want installation help</b><br><span class="fine">We&#39;ll note it with your order or review.</span></span>
+          <span><b>Yes, I&#39;d like installation help</b><br><span class="fine">No cost or commitment.</span></span>
           <input type="checkbox" id="installReq"><span class="track" aria-hidden="true"></span>
         </label>
-        <p class="thanks" id="ipThanks" role="status" hidden>Thanks. We noted that you&#39;d want installation help.</p>
+        <p class="thanks" id="ipThanks" role="status" hidden>Installation help requested. We&#39;ll reach out with options.</p>
+        <p class="fine">Terrace Solar is not a licensed contractor.</p>
       </div>
     </div>
     <div class="install-cta">
@@ -1197,6 +1193,7 @@ footer p + p{margin-top:12px}
         <p class="kicker">Order your kit</p>
         <h2>Order now. We confirm it fits <em class="em">before you pay</em>.</h2>
         <p class="lede">Send your order and we'll check your space, outlet and any HOA or landlord requirements, then text you to confirm. Want us to check first? Get a free compatibility review instead.</p>
+        <p class="local-note">Terrace Solar is a locally owned San Diego County business. You&#39;ll hear from a real person at a local 619 number.</p>
       </div>
       <div class="paths">
         <div class="path"><i>1</i><div><b>Order now</b><p id="orderPathNote">Send your order. We'll confirm your kit, delivery and next steps by text.</p></div></div>
@@ -1331,7 +1328,7 @@ footer p + p{margin-top:12px}
       <details><summary>What is the warranty?</summary>
         <div class="ans" id="faqWarranty"></div></details>
       <details><summary>Do I need an electrician?</summary>
-        <div class="ans">The panels simply plug into an outdoor outlet. The Smart Gateway Lite uses small clamp-on sensors that go around the main power lines inside your electrical panel. Nothing is cut or rewired, but because it means opening the panel, we recommend a licensed electrician do that step. If you need a dedicated outlet added, an electrician can do that too, and we'll tell you exactly what to ask for. We don&#39;t offer installation yet, but you can tell us you&#39;d want it in the Installation section above.</div></details>
+        <div class="ans">The panels simply plug into an outdoor outlet. The Smart Gateway Lite uses small clamp-on sensors that go around the main power lines inside your electrical panel. Nothing is cut or rewired, but because it means opening the panel, we recommend a licensed electrician do that step. If you need a dedicated outlet added, an electrician can do that too, and we'll tell you exactly what to ask for. Want a hand? Turn on installation help in the Installation section and we&#39;ll reach out with options.</div></details>
     </div>
   </div>
   <div class="wrap">
@@ -1360,7 +1357,7 @@ footer p + p{margin-top:12px}
       <p class="foot-contact">Text us: <a class="js-sms" href="#">(619) 961-7234</a><br><a class="js-mail" href="#">hello@terracesolar.com</a></p>
     </div>
     <div>
-      <p>Plug-in solar and HOA community standards for <span data-bind="brand.serviceArea">San Diego County</span>.</p>
+      <p>A locally owned San Diego County business. Plug-in solar and HOA community standards for <span data-bind="brand.serviceArea">San Diego County</span>.</p>
       <p>Savings shown are estimates. Actual results vary with sunlight, placement, your electricity use and your rate plan.</p>
       <p>Whether a plug-in solar system may be used at a given address depends on state law, local electrical and building codes, your utility, and your lease or HOA rules. Terrace Solar does not currently offer installation and is not a licensed contractor. Nothing here is legal advice.</p>
       <p>Mango Power is a trademark of Mango Power Tech Inc. Product photos are from Mango Power. Product specs and listings are from the manufacturer and may change.</p>
@@ -1423,7 +1420,6 @@ footer p + p{margin-top:12px}
     }
   }
   $$("[data-img]").forEach(fillImg);
-  if (!C.showAuthorizedBadges) $$("#badges .badge").slice(0, 2).forEach(function(b){ b.remove(); });
 
   /* ---------- Hero video (poster first; video only if motion is OK) ---------- */
   var poster = $("#heroPoster"), video = $("#heroVideo"), vt = $("#vidToggle");
@@ -1605,7 +1601,7 @@ footer p + p{margin-top:12px}
     $("#bbName").textContent = name;
     $("#kitPickName").textContent = name;
     $("#instKit").textContent = name + ": " + money(total);
-    $("#instNote").textContent = state.install ? "You'd want installation help. We'll note it." : "Set it up yourself. Want installation help? Let us know above.";
+    $("#instNote").textContent = state.install ? "Installation help requested." : "Set it up yourself, or request installation help above.";
     $("#bbTotal").textContent = money(total);
     $("#f-kit").value = name;
     $("#f-total").value = total;
@@ -1620,7 +1616,7 @@ footer p + p{margin-top:12px}
   /* ---------- Installation on request ---------- */
   $("#installReq").addEventListener("change", function(e){
     var on = e.target.checked;
-    state.install = on ? "would want installation help (not currently offered)" : "";
+    state.install = on ? "requested installation help" : "";
     $("#f-install").value = state.install;
     $("#ipThanks").hidden = !on;
     refresh();
