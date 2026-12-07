@@ -655,6 +655,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 
 /* HOA program */
 .hoa{background:var(--navy);color:#F2F3F5}
+.final + .hoa{border-top:1px solid rgba(255,255,255,.1)}
 .hoa .kicker{color:var(--sun)}
 .hoa .lede{color:#C9D0DA}
 .hoa-grid{display:grid;gap:48px}
@@ -842,12 +843,12 @@ footer p + p{margin-top:12px}
   <div class="wrap nav-in">
     <a class="logo" href="#top" aria-label="Terrace Solar, back to top"><img class="logo-img logo-on-dark" src="assets/brand/terrace-solar-lockup-dark.png" width="640" height="270" alt="Terrace Solar"><img class="logo-img logo-on-light" src="assets/brand/terrace-solar-lockup.png" width="640" height="270" alt="Terrace Solar"></a>
     <nav class="nav-links" aria-label="Main">
-      <a href="#savings">Savings</a>
       <a href="#system">Equipment</a>
       <a href="#how">How it works</a>
+      <a href="#savings">Savings</a>
+      <a href="#kits">Kits</a>
       <a href="#hoa">For HOAs</a>
       <a href="#faq">FAQ</a>
-      <a href="#kits">Kits</a>
     </nav>
     <a class="btn btn-sun btn-sm js-check" href="#check" data-cta="short">Verify my home</a>
   </div>
@@ -923,59 +924,7 @@ footer p + p{margin-top:12px}
   </div>
 </section>
 
-<!-- 4. SAVINGS CALCULATOR -->
-<section class="sec alt" id="savings">
-  <div class="wrap">
-    <div class="head">
-      <p class="kicker">Savings calculator</p>
-      <h2>How much could you <em class="em">save</em>?</h2>
-      <p class="lede">Slide to your usual SDG&amp;E bill, pick your plan and where the panels would go.</p>
-    </div>
-    <div class="calc-grid">
-      <form class="calc-form" id="calcForm" onsubmit="return false">
-        <div class="field">
-          <label for="bill">About how much is your monthly SDG&amp;E bill?</label>
-          <div class="bill-row"><output class="bill-val" id="billVal" for="bill">$250</output><span class="fine" id="billKwh"></span></div>
-          <input class="range" type="range" id="bill" min="50" max="600" step="10" value="250">
-          <div class="range-scale fine"><span>$50</span><span>$600+</span></div>
-        </div>
-        <fieldset class="field">
-          <legend>Your SDG&amp;E plan</legend>
-          <div class="seg" id="planSeg"></div>
-          <p class="fine" id="planNote"></p>
-        </fieldset>
-        <fieldset class="field">
-          <legend>Where would the panels go?</legend>
-          <div class="seg">
-            <input type="radio" name="space" id="sp-pat" value="patio" checked><label for="sp-pat">Patio or yard</label>
-            <input type="radio" name="space" id="sp-bal" value="balcony"><label for="sp-bal">Balcony</label>
-            <input type="radio" name="space" id="sp-roof" value="roof"><label for="sp-roof">Flat roof</label>
-          </div>
-        </fieldset>
-        <fieldset class="field">
-          <legend>Bill discount</legend>
-          <div class="seg">
-            <input type="radio" name="disc" id="dc-0" value="none" checked><label for="dc-0">None</label>
-            <input type="radio" name="disc" id="dc-1" value="care"><label for="dc-1">CARE</label>
-            <input type="radio" name="disc" id="dc-2" value="fera"><label for="dc-2">FERA</label>
-          </div>
-          <p class="fine">Not sure of your plan or discount? Both are printed on your SDG&amp;E bill.</p>
-        </fieldset>
-        <fieldset class="field">
-          <legend>Future rates</legend>
-          <div class="seg">
-            <input type="radio" name="esc" id="es-0" value="0" checked><label for="es-0">Flat rates</label>
-            <input type="radio" name="esc" id="es-1" value="1"><label for="es-1">Rates rise 4.64% a year</label>
-          </div>
-          <p class="fine">Rates have gone up on average over time, but they can also fall.</p>
-        </fieldset>
-      </form>
-      <div class="calc-out" id="calcOut" aria-live="polite"><p class="calc-msg">Loading the estimate&hellip;</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- 5. THE EQUIPMENT (scroll-driven, one component per screen) -->
+<!-- 4. THE EQUIPMENT (scroll-driven, one component per screen) -->
 <section class="reveal" id="system" aria-label="What's in the system">
   <div class="wrap">
     <div class="head">
@@ -1029,7 +978,7 @@ footer p + p{margin-top:12px}
   </div>
 </section>
 
-<!-- 6. SAFETY AND TRUST -->
+<!-- 5. SAFETY AND TRUST -->
 <section class="sec" id="trust">
   <div class="wrap">
     <div class="head">
@@ -1061,7 +1010,7 @@ footer p + p{margin-top:12px}
   </div>
 </section>
 
-<!-- 7. HOW IT WORKS -->
+<!-- 6. HOW IT WORKS -->
 <section class="sec alt" id="how">
   <div class="wrap">
     <div class="head">
@@ -1089,7 +1038,95 @@ footer p + p{margin-top:12px}
   </div>
 </section>
 
-<!-- 8. INSTALLATION -->
+<!-- 7. SAVINGS CALCULATOR -->
+<section class="sec" id="savings">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">Savings calculator</p>
+      <h2>How much could you <em class="em">save</em>?</h2>
+      <p class="lede">Slide to your usual SDG&amp;E bill, pick your plan and where the panels would go.</p>
+    </div>
+    <div class="calc-grid">
+      <form class="calc-form" id="calcForm" onsubmit="return false">
+        <div class="field">
+          <label for="bill">About how much is your monthly SDG&amp;E bill?</label>
+          <div class="bill-row"><output class="bill-val" id="billVal" for="bill">$250</output><span class="fine" id="billKwh"></span></div>
+          <input class="range" type="range" id="bill" min="50" max="600" step="10" value="250">
+          <div class="range-scale fine"><span>$50</span><span>$600+</span></div>
+        </div>
+        <fieldset class="field">
+          <legend>Your SDG&amp;E plan</legend>
+          <div class="seg" id="planSeg"></div>
+          <p class="fine" id="planNote"></p>
+        </fieldset>
+        <fieldset class="field">
+          <legend>Where would the panels go?</legend>
+          <div class="seg">
+            <input type="radio" name="space" id="sp-pat" value="patio" checked><label for="sp-pat">Patio or yard</label>
+            <input type="radio" name="space" id="sp-bal" value="balcony"><label for="sp-bal">Balcony</label>
+            <input type="radio" name="space" id="sp-roof" value="roof"><label for="sp-roof">Flat roof</label>
+          </div>
+        </fieldset>
+        <fieldset class="field">
+          <legend>Bill discount</legend>
+          <div class="seg">
+            <input type="radio" name="disc" id="dc-0" value="none" checked><label for="dc-0">None</label>
+            <input type="radio" name="disc" id="dc-1" value="care"><label for="dc-1">CARE</label>
+            <input type="radio" name="disc" id="dc-2" value="fera"><label for="dc-2">FERA</label>
+          </div>
+          <p class="fine">Not sure of your plan or discount? Both are printed on your SDG&amp;E bill.</p>
+        </fieldset>
+        <fieldset class="field">
+          <legend>Future rates</legend>
+          <div class="seg">
+            <input type="radio" name="esc" id="es-0" value="0" checked><label for="es-0">Flat rates</label>
+            <input type="radio" name="esc" id="es-1" value="1"><label for="es-1">Rates rise 4.64% a year</label>
+          </div>
+          <p class="fine">Rates have gone up on average over time, but they can also fall.</p>
+        </fieldset>
+      </form>
+      <div class="calc-out" id="calcOut" aria-live="polite"><p class="calc-msg">Loading the estimate&hellip;</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. CHOOSE YOUR KIT -->
+<section class="sec alt" id="kits">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">Choose your kit</p>
+      <h2>Mango Power S. Everything you need in <em class="em">one box</em>.</h2>
+      <p class="lede">A complete 1,200 W plug-in solar kit, the most California allows per home. Choose the kit or just the parts you need, then request a free compatibility review before you buy.</p>
+      <p style="margin-top:18px"><span class="tag" id="sampleTag" hidden>Estimated pricing</span></p>
+    </div>
+    <div class="kit-grid" id="kitGrid"></div>
+    <div class="parts">
+      <div class="parts-head">
+        <h3>Or choose individual parts</h3>
+        <p>Replacing a part, or want backup power? Add what you need and we'll confirm compatibility and pricing.</p>
+      </div>
+      <ul class="parts-grid" id="partsGrid"></ul>
+    </div>
+    <div class="batt-band">
+      <div class="batt-copy">
+        <p class="kicker">Backup power, sold separately</p>
+        <h3>Keep the lights on in an outage.</h3>
+        <p>The Mango Power E is a separate home backup power station: a 3.5 kWh LFP battery with 3,000 W of output, expandable to 14 kWh. Charge it from the wall and use it in an outage. It doesn&#39;t connect to or store power from the plug-in solar kit.</p>
+      </div>
+      <figure class="art art-batt"><img src="https://cdn.shopify.com/s/files/1/0673/9420/8058/files/3_dfcdc65f-59bc-4e8a-92a5-20aaebf1b16e.png?width=900" width="900" height="900" alt="Mango Power E home backup power station" loading="lazy" decoding="async" style="max-width:360px;margin:0 auto"><figcaption>Sold separately. Runtime depends on what you power.</figcaption></figure>
+    </div>
+    <div class="summary">
+      <div>
+        <b id="sumName">Mango Power S 1,200 W</b>
+        <p class="fine" id="sumNote"></p>
+      </div>
+      <div class="sum-right"><span class="sum-price" id="sumPrice"></span>
+      <a class="btn btn-sun" href="#install">Next: installation</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. INSTALLATION -->
 <section class="sec" id="install">
   <div class="wrap">
     <div class="head">
@@ -1125,112 +1162,12 @@ footer p + p{margin-top:12px}
     </div>
     <div class="install-cta">
       <p><b id="instKit">Mango Power S 1,200 W</b><span id="instNote"></span></p>
-      <a class="btn btn-sun" href="#kits">Choose your kit</a>
+      <a class="btn btn-sun js-check" href="#check" data-cta="long">Verify this kit for my home</a>
     </div>
   </div>
 </section>
 
-<!-- 9. FOR HOAs AND PROPERTY MANAGERS -->
-<section class="sec hoa" id="hoa">
-  <div class="wrap">
-    <div class="head">
-      <p class="kicker">For HOAs and property managers</p>
-      <h2>Plug-in solar is coming to your community <em class="em">in January</em>.</h2>
-      <p class="lede">We work with your board and management so you understand the equipment before residents start asking. Then your residents get one option you&#39;ve already reviewed. It costs your association nothing.</p>
-    </div>
-    <div class="hoa-grid">
-      <ol class="hoa-steps">
-        <li><div><h3>We show you the equipment</h3><p>See the panels, microinverters and zero-export gateway up close. We walk you through how the system works, how the stands sit, how it comes down, how it&#39;s designed to protect decks and finishes, and the safety certifications behind it.</p></div></li>
-        <li><div><h3>We help you set requirements</h3><p>Together we put simple guidelines in writing for placement, mounting, appearance and approved equipment, shaped around what your board and management need.</p></div></li>
-        <li><div><h3>We handle the residents</h3><p>Residents get an option your board and management already know, so approvals move faster. We confirm each setup meets your requirements before it ships, and we&#39;re the one point of contact.</p></div></li>
-      </ol>
-      <div class="hoa-why">
-        <h3>Why boards say yes</h3>
-        <ul>
-          <li>Free to the association</li>
-          <li>You see and understand the equipment before anything goes up</li>
-          <li>Freestanding stands, with no roof work</li>
-          <li>Removable setup, reviewed with you in advance</li>
-          <li>One familiar option, so resident requests move faster</li>
-          <li>A consistent look across the community</li>
-          <li>Certified components with zero-export control</li>
-        </ul>
-        <a class="btn btn-sun js-hoa" href="#check">Request a community assessment</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 10. FAQ -->
-<section class="sec alt" id="faq">
-  <div class="wrap faq-grid">
-    <div class="head">
-      <p class="kicker">FAQ</p>
-      <h2>Good questions.</h2>
-      <p class="lede">Still curious? Text us at <a class="js-sms" href="#">(619) 961-7234</a>.</p>
-    </div>
-    <div>
-      <details><summary>Is plug-in solar legal in California?</summary>
-        <div class="ans">Yes, starting January 1, 2027. SB 868 lets homes use certified plug-in systems up to 1,200 watts with no utility permission or fees. The current law runs through January 1, 2030, and lawmakers can extend it. Lease and HOA rules still apply, and our community program helps HOAs and property managers set simple rules residents can follow.</div></details>
-      <details><summary>Will it work in my apartment?</summary>
-        <div class="ans">If you have a patio, yard, flat roof or balcony with room for four panels on stands, several hours of direct sun and an outdoor outlet nearby, likely yes. South and west facing spots work best. Our free bill review will tell you for sure.</div></details>
-      <details><summary>Do I need my landlord's or HOA's permission?</summary>
-        <div class="ans">Usually it's a quick OK. Your lease and HOA rules still apply, so we make it easy. If your board has already reviewed our equipment, approval is usually quicker. If not, point your board or property manager to our community program and we'll work with them directly.</div></details>
-      <details><summary>I'm on an HOA board. How does the community program work?</summary>
-        <div class="ans">We meet with your board or management team and walk through the equipment: how it works, how it sets up and comes down, how it&#39;s designed to protect the property, and its safety certifications. We help you put simple requirements in writing, then give residents one option you&#39;ve already reviewed. There&#39;s no cost to the association. Request a free community assessment below.</div></details>
-      <details><summary>Does it send power to the grid?</summary>
-        <div class="ans">No. Every kit includes the Smart Gateway Lite for zero-export control. It watches your home's use, and the system only makes what your home can use right then.</div></details>
-      <details><summary>What if I move?</summary>
-        <div class="ans">Unplug the panels, unclip the gateway sensors and take it all with you. Nothing is permanently wired into the building.</div></details>
-      <details><summary>How much will I save?</summary>
-        <div class="ans">Every kilowatt-hour your home uses from your panels is one you don't buy from SDG&amp;E. Solar your home can't use at that moment isn't sent to the grid and earns nothing, so savings depend on your sun, your shade and how much power you use during the day. Try the calculator above, or request a compatibility review for an estimate based on your actual usage.</div></details>
-      <details><summary>Is it safe?</summary>
-        <div class="ans">Kits use certified components and plug into a standard outdoor outlet. The DC side stays under 60 volts, each microinverter has rapid shutdown, and the system shuts off automatically if the grid goes down so line workers stay safe.</div></details>
-      <details><summary>What is the warranty?</summary>
-        <div class="ans" id="faqWarranty"></div></details>
-      <details><summary>Do I need an electrician?</summary>
-        <div class="ans">The panels simply plug into an outdoor outlet. The Smart Gateway Lite uses small clamp-on sensors that go around the main power lines inside your electrical panel. Nothing is cut or rewired, but because it means opening the panel, we recommend a licensed electrician do that step. If you need a dedicated outlet added, an electrician can do that too, and we'll tell you exactly what to ask for. Professional installation is available on request, starting at $99.</div></details>
-    </div>
-  </div>
-</section>
-
-<!-- 11. CHOOSE YOUR KIT -->
-<section class="sec" id="kits">
-  <div class="wrap">
-    <div class="head">
-      <p class="kicker">Choose your kit</p>
-      <h2>Mango Power S. Everything you need in <em class="em">one box</em>.</h2>
-      <p class="lede">A complete 1,200 W plug-in solar kit, the most California allows per home. Choose the kit or just the parts you need, then request a free compatibility review before you buy.</p>
-      <p style="margin-top:18px"><span class="tag" id="sampleTag" hidden>Estimated pricing</span></p>
-    </div>
-    <div class="kit-grid" id="kitGrid"></div>
-    <div class="parts">
-      <div class="parts-head">
-        <h3>Or choose individual parts</h3>
-        <p>Replacing a part, or want backup power? Add what you need and we'll confirm compatibility and pricing.</p>
-      </div>
-      <ul class="parts-grid" id="partsGrid"></ul>
-    </div>
-    <div class="batt-band">
-      <div class="batt-copy">
-        <p class="kicker">Backup power, sold separately</p>
-        <h3>Keep the lights on in an outage.</h3>
-        <p>The Mango Power E is a separate home backup power station: a 3.5 kWh LFP battery with 3,000 W of output, expandable to 14 kWh. Charge it from the wall and use it in an outage. It doesn&#39;t connect to or store power from the plug-in solar kit.</p>
-      </div>
-      <figure class="art art-batt"><img src="https://cdn.shopify.com/s/files/1/0673/9420/8058/files/3_dfcdc65f-59bc-4e8a-92a5-20aaebf1b16e.png?width=900" width="900" height="900" alt="Mango Power E home backup power station" loading="lazy" decoding="async" style="max-width:360px;margin:0 auto"><figcaption>Sold separately. Runtime depends on what you power.</figcaption></figure>
-    </div>
-    <div class="summary">
-      <div>
-        <b id="sumName">Mango Power S 1,200 W</b>
-        <p class="fine" id="sumNote"></p>
-      </div>
-      <div class="sum-right"><span class="sum-price" id="sumPrice"></span>
-      <a class="btn btn-sun js-check" href="#check">Next: free compatibility review</a></div>
-    </div>
-  </div>
-</section>
-
-<!-- 12. FINAL CTA + LEAD FORM -->
+<!-- 10. FINAL CTA + LEAD FORM -->
 <section class="sec final" id="check">
   <div class="wrap final-grid">
       <div class="head">
@@ -1308,6 +1245,70 @@ footer p + p{margin-top:12px}
         <p style="color:#B8C0CC" id="okText">We'll review your space, follow up on anything we still need, and confirm whether this kit is compatible with your home before you buy.</p>
       </div>
     </form>
+  </div>
+</section>
+
+<!-- 11. FOR HOAs AND PROPERTY MANAGERS -->
+<section class="sec hoa" id="hoa">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">For HOAs and property managers</p>
+      <h2>Plug-in solar is coming to your community <em class="em">in January</em>.</h2>
+      <p class="lede">We work with your board and management so you understand the equipment before residents start asking. Then your residents get one option you&#39;ve already reviewed. It costs your association nothing.</p>
+    </div>
+    <div class="hoa-grid">
+      <ol class="hoa-steps">
+        <li><div><h3>We show you the equipment</h3><p>See the panels, microinverters and zero-export gateway up close. We walk you through how the system works, how the stands sit, how it comes down, how it&#39;s designed to protect decks and finishes, and the safety certifications behind it.</p></div></li>
+        <li><div><h3>We help you set requirements</h3><p>Together we put simple guidelines in writing for placement, mounting, appearance and approved equipment, shaped around what your board and management need.</p></div></li>
+        <li><div><h3>We handle the residents</h3><p>Residents get an option your board and management already know, so approvals move faster. We confirm each setup meets your requirements before it ships, and we&#39;re the one point of contact.</p></div></li>
+      </ol>
+      <div class="hoa-why">
+        <h3>Why boards say yes</h3>
+        <ul>
+          <li>Free to the association</li>
+          <li>You see and understand the equipment before anything goes up</li>
+          <li>Freestanding stands, with no roof work</li>
+          <li>Removable setup, reviewed with you in advance</li>
+          <li>One familiar option, so resident requests move faster</li>
+          <li>A consistent look across the community</li>
+          <li>Certified components with zero-export control</li>
+        </ul>
+        <a class="btn btn-sun js-hoa" href="#check">Request a community assessment</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12. FAQ -->
+<section class="sec alt" id="faq">
+  <div class="wrap faq-grid">
+    <div class="head">
+      <p class="kicker">FAQ</p>
+      <h2>Good questions.</h2>
+      <p class="lede">Still curious? Text us at <a class="js-sms" href="#">(619) 961-7234</a>.</p>
+    </div>
+    <div>
+      <details><summary>Is plug-in solar legal in California?</summary>
+        <div class="ans">Yes, starting January 1, 2027. SB 868 lets homes use certified plug-in systems up to 1,200 watts with no utility permission or fees. The current law runs through January 1, 2030, and lawmakers can extend it. Lease and HOA rules still apply, and our community program helps HOAs and property managers set simple rules residents can follow.</div></details>
+      <details><summary>Will it work in my apartment?</summary>
+        <div class="ans">If you have a patio, yard, flat roof or balcony with room for four panels on stands, several hours of direct sun and an outdoor outlet nearby, likely yes. South and west facing spots work best. Our free bill review will tell you for sure.</div></details>
+      <details><summary>Do I need my landlord's or HOA's permission?</summary>
+        <div class="ans">Usually it's a quick OK. Your lease and HOA rules still apply, so we make it easy. If your board has already reviewed our equipment, approval is usually quicker. If not, point your board or property manager to our community program and we'll work with them directly.</div></details>
+      <details><summary>I'm on an HOA board. How does the community program work?</summary>
+        <div class="ans">We meet with your board or management team and walk through the equipment: how it works, how it sets up and comes down, how it&#39;s designed to protect the property, and its safety certifications. We help you put simple requirements in writing, then give residents one option you&#39;ve already reviewed. There&#39;s no cost to the association. <a class="js-hoa" href="#check">Request a free community assessment</a>.</div></details>
+      <details><summary>Does it send power to the grid?</summary>
+        <div class="ans">No. Every kit includes the Smart Gateway Lite for zero-export control. It watches your home's use, and the system only makes what your home can use right then.</div></details>
+      <details><summary>What if I move?</summary>
+        <div class="ans">Unplug the panels, unclip the gateway sensors and take it all with you. Nothing is permanently wired into the building.</div></details>
+      <details><summary>How much will I save?</summary>
+        <div class="ans">Every kilowatt-hour your home uses from your panels is one you don't buy from SDG&amp;E. Solar your home can't use at that moment isn't sent to the grid and earns nothing, so savings depend on your sun, your shade and how much power you use during the day. Try the calculator above, or request a compatibility review for an estimate based on your actual usage.</div></details>
+      <details><summary>Is it safe?</summary>
+        <div class="ans">Kits use certified components and plug into a standard outdoor outlet. The DC side stays under 60 volts, each microinverter has rapid shutdown, and the system shuts off automatically if the grid goes down so line workers stay safe.</div></details>
+      <details><summary>What is the warranty?</summary>
+        <div class="ans" id="faqWarranty"></div></details>
+      <details><summary>Do I need an electrician?</summary>
+        <div class="ans">The panels simply plug into an outdoor outlet. The Smart Gateway Lite uses small clamp-on sensors that go around the main power lines inside your electrical panel. Nothing is cut or rewired, but because it means opening the panel, we recommend a licensed electrician do that step. If you need a dedicated outlet added, an electrician can do that too, and we'll tell you exactly what to ask for. Professional installation is available on request, starting at $99.</div></details>
+    </div>
   </div>
 </section>
 
