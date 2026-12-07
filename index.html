@@ -33,9 +33,9 @@ window.SITE_CONFIG = {
   hero: {
     // Full-screen looping background video. Muted, autoplay, no sound.
     // Paths are relative to this file: keep the assets folder next to index.html when you upload.
-    videoDesktop: "assets/video/terrace-hero-1080.mp4",   // 1920x1080, ~6 MB
-    videoMobile: "assets/video/terrace-hero-mobile.mp4",  // 540x960 vertical crop, ~2 MB, used on screens under 720px wide
-    poster: "assets/video/terrace-hero-poster.jpg",       // shown while the video loads, and to visitors who turn off motion
+    videoDesktop: "assets/video/mango-hero-1080.mp4",     // 1920x1080, ~5 MB
+    videoMobile: "assets/video/mango-hero-mobile.mp4",    // 600x800 vertical, ~2 MB, used on screens under 720px wide
+    poster: "assets/video/mango-hero-poster.jpg",       // shown while the video loads, and to visitors who turn off motion
     headline: "Solar for renters, condos and HOA communities.",
     subhead: "No roof needed. A complete 1,200 W kit sets up on a patio, yard or balcony and plugs into a standard outlet."
   },
@@ -107,12 +107,12 @@ window.SITE_CONFIG = {
   products: [
     { id: "mango-e", name: "Mango Power E backup power station", fit: "contain", img: "https://cdn.shopify.com/s/files/1/0673/9420/8058/files/3_dfcdc65f-59bc-4e8a-92a5-20aaebf1b16e.png?width=600", price: 1499, compareAt: 4250,
       desc: "Separate home backup power: 3.5 kWh LFP battery, 3,000 W output, expandable to 14 kWh. 10-year warranty. Doesn't connect to the plug-in solar kit." },
-    { id: "gateway", name: "Smart Gateway Lite", fit: "contain", img: "https://cdn.shopify.com/s/files/1/0673/9420/8058/files/Gateway-_-02.jpg?width=600", price: null,
+    { id: "gateway", name: "Smart Gateway Lite", fit: "contain", img: "https://cdn.shopify.com/s/files/1/0673/9420/8058/files/Gateway-_-02.jpg?width=600", price: 299, compareAt: null,
       desc: "Zero-export control and whole-home energy monitoring. Already included with the kit." },
     { id: "microinverter", name: "Mango Power S microinverter", fit: "contain", img: "https://cdn.shopify.com/s/files/1/0673/9420/8058/files/4_3a1e99cd-a6ce-4497-a699-113c3f16d7ce.png?width=600", price: null,
-      desc: "Replacement microinverter. Runs one panel. IP68, 25-year warranty." },
-    { id: "cables", name: "Stands and cables", img: "https://cdn.shopify.com/s/files/1/0673/9420/8058/files/5_f069a68e-c8d3-41a4-851d-c46c6887f90a.jpg?width=600", price: null,
-      desc: "Replacement mounting stands and AC cables for the kit." }
+      desc: "Replacement microinverter. Runs one panel. IP68, 25-year warranty. Not sold individually by Mango Power, so we'll confirm availability." },
+    { id: "cable", name: "4-in-1 AC cable", fit: "contain", img: "https://cdn.shopify.com/s/files/1/0673/9420/8058/files/4in1_-02.jpg?width=600", price: 129, compareAt: null,
+      desc: "Replacement cable that links the kit's four microinverters to your outlet." }
   ],
 
   calculator: {
@@ -180,7 +180,7 @@ window.SITE_CONFIG = {
 <meta name="description" content="Plug-in solar for San Diego County condos, townhomes and renters, plus a free plug-in solar standards program for HOAs and property managers. Free compatibility review before you buy.">
 <link rel="canonical" href="https://www.terracesolar.com/">
 <link rel="icon" type="image/png" href="assets/brand/favicon-128.png">
-<link rel="preload" as="image" href="assets/video/terrace-hero-poster.jpg">
+<link rel="preload" as="image" href="assets/video/mango-hero-poster.jpg">
 <meta name="theme-color" content="#FAFAF8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0E141F" media="(prefers-color-scheme: dark)">
 
@@ -190,7 +190,7 @@ window.SITE_CONFIG = {
 <meta property="og:title" content="Terrace Solar | Solar for renters, condos and HOA communities">
 <meta property="og:description" content="Plug-in solar for San Diego patios, yards and balconies, and a free standards program for HOAs.">
 <meta property="og:url" content="https://www.terracesolar.com/">
-<meta property="og:image" content="https://www.terracesolar.com/assets/video/terrace-hero-poster.jpg">
+<meta property="og:image" content="https://www.terracesolar.com/assets/video/mango-hero-poster.jpg">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 
@@ -885,7 +885,7 @@ footer p + p{margin-top:12px}
 <!-- 1. HERO: full-screen background video -->
 <section class="hero" id="top" aria-label="Introduction">
   <div class="hero-media">
-    <img id="heroPoster" src="" alt="Townhomes at sunrise with plug-in solar" fetchpriority="high" decoding="async">
+    <img id="heroPoster" src="" alt="A home at sunset with plug-in solar panels and a Mango Power backup station inside" fetchpriority="high" decoding="async">
     <video id="heroVideo" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true"></video>
   </div>
   <div class="hero-content">
