@@ -597,6 +597,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 .btn svg{width:1.15em;height:1.15em;flex:none}
 .hero-price{margin-top:18px;color:rgba(255,255,255,.92);font-weight:600;font-size:1rem}
 .price-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.price-label{font-size:.86rem;font-weight:600;color:var(--muted);margin-bottom:6px}
 .price-row .save-tag{margin-top:0}
 .kit-alt{display:block;margin-top:10px;font-weight:600;font-size:.95rem;color:var(--ink);text-underline-offset:4px}
 .kit-text{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-weight:600;font-size:.95rem;color:var(--ink);text-underline-offset:4px}
@@ -1532,7 +1533,7 @@ footer p + p{margin-top:12px}
             return '<input type="radio" name="bt-' + l.id + '" id="' + id + '" value="' + o.kwh + '"' + (k === o.kwh ? " checked" : "") + '><label for="' + id + '">' + o.kwh + ' kWh</label>';
           }).join("") + '</div><p class="fine bt-note">' + esc(l.battery.note) + (opt ? " Adds " + money(opt.price) + "." : "") + '</p></fieldset>';
       } else {
-        battHtml = '<div class="box"><h4>Battery</h4><p>' + esc(l.batteryNote) + '</p></div>';
+        battHtml = '';   // no paired battery; the separate backup station is listed under individual parts
       }
 
       card.innerHTML =
@@ -1545,7 +1546,7 @@ footer p + p{margin-top:12px}
           sizesHtml +
           '<details class="box box-fold"' + (window.innerWidth >= 900 ? " open" : "") + '><summary>What\'s in the box</summary><ul class="box-list">' + s.contents.map(function(c){ return "<li>" + esc(c) + "</li>"; }).join("") + '</ul></details>' +
           battHtml +
-          '<div class="kit-foot"><div><div class="price-row"><div class="price">' + priceHtml(l.id) + '</div><div class="save-wrap">' + saveHtml(l.id) + '</div></div><p class="price-note kit-est">See your estimated bill savings in the calculator above.</p></div>' +
+          '<div class="kit-foot"><div><p class="price-label">Complete kit price</p><div class="price-row"><div class="price">' + priceHtml(l.id) + '</div><div class="save-wrap">' + saveHtml(l.id) + '</div></div><p class="price-note kit-est">See your estimated bill savings in the calculator above.</p></div>' +
             (C.lines.length > 1 ? '<button class="btn ' + (sel ? "btn-sun" : "btn-ghost") + '" type="button" data-select="' + l.id + '" aria-pressed="' + sel + '">' + (sel ? "Selected" : "Select this kit") + '</button>' : '<div><a class="btn btn-sun js-order kit-verify" href="#check">Order now</a><a class="kit-alt js-check kit-review" href="#check">Or get a free compatibility review</a><a class="kit-text js-sms" href="' + smsHref("Hi Terrace Solar, I have a question about the Mango Power S kit.") + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Questions? Text us</a></div>') + '</div>' +
         '</div>';
       grid.appendChild(card);
