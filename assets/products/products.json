@@ -18,13 +18,52 @@
   "plug_in_kit": {
     "name": "Mango Power S 120V 1200W Plug-In Solar Kit (Mango Power S PIPV)",
     "rated_output_w": 1200,
-    "panels": { "count": 4, "rated_w_each": 300, "cells": "N-type TOPCon, up to 24.8% conversion (manufacturer claim)", "dimensions_mm": "1675 x 880 x 30 (spec table)", "weight": "spec table lists 19.15 kg; unclear whether per panel or per box, not published on the site" },
-    "microinverters": { "count": 4, "per": "one per panel", "nominal_ac_va_each": 280, "cec_efficiency": "97%", "mppt_efficiency": "99.9%", "pv_voltage": "36 V nominal, MPPT 16-60 V", "enclosure": "NEMA Type 6P / IP68, Class II double-insulated", "operating_temp_c": [-40, 65], "warranty_years": 25, "note": "Same hardware as the Mango Power S Pro (240 V, 500 W nameplate); PIPV firmware runs it at 120 V / 280 W" },
-    "in_box": ["4 x 300 W panels", "4 x microinverters", "mounting stands", "AC cables", "Smart Gateway Lite (200 A, zero-export)", "monitoring app"],
-    "certifications_claimed": ["UL 3700", "CEC listed", "CA Rule 21", "UL 1741-SA/SB", "IEEE 1547:2018", "CSA C22.2"],
-    "safety_claims": ["DC below 60 V", "rapid shutdown (100 microseconds claimed)", "anti-islanding"],
+    "panels": {
+      "count": 4,
+      "rated_w_each": 300,
+      "cells": "N-type TOPCon, up to 24.8% conversion (manufacturer claim)",
+      "dimensions_mm": "1675 x 880 x 30 (spec table)",
+      "weight": "spec table lists 19.15 kg; unclear whether per panel or per box, not published on the site"
+    },
+    "microinverters": {
+      "count": 4,
+      "per": "one per panel",
+      "nominal_ac_va_each": 280,
+      "cec_efficiency": "97%",
+      "mppt_efficiency": "99.9%",
+      "pv_voltage": "36 V nominal, MPPT 16-60 V",
+      "enclosure": "NEMA Type 6P / IP68, Class II double-insulated",
+      "operating_temp_c": [
+        -40,
+        65
+      ],
+      "warranty_years": 25,
+      "note": "Same hardware as the Mango Power S Pro (240 V, 500 W nameplate); PIPV firmware runs it at 120 V / 280 W"
+    },
+    "in_box": [
+      "4 x 300 W panels",
+      "4 x microinverters",
+      "mounting stands",
+      "AC cables",
+      "Smart Gateway Lite (200 A, zero-export)",
+      "monitoring app"
+    ],
+    "certifications_claimed": [
+      "UL 3700 component recognition for the S Pro microinverters (Intertek, Authorization to Mark 2026-09-07; source: https://www.mangopower.com/blogs/news/mango-power-s-pro-ul-3700-certification). Mango states it does not certify every complete kit or accessory combination.",
+      "CEC listed",
+      "CA Rule 21",
+      "UL 1741-SA/SB",
+      "IEEE 1547:2018",
+      "CSA C22.2"
+    ],
+    "safety_claims": [
+      "DC below 60 V",
+      "rapid shutdown (100 microseconds claimed)",
+      "anti-islanding"
+    ],
     "battery_compatibility": "Manufacturer FAQ: does not work with Mango Power E; compatible with UL-certified home batteries such as Tesla Powerwall, Enphase, FranklinWH",
-    "sold_in_quantities": "four-panel kit only (manufacturer FAQ)"
+    "sold_in_quantities": "four-panel kit only (manufacturer FAQ)",
+    "nameplate_note": "Per Mango: 1200W is the combined panel nameplate; microinverters are 4 x 120V/280W"
   },
   "smart_gateway_lite": {
     "function": "zero-export (anti-backflow) control and whole-home metering",
@@ -49,8 +88,15 @@
   "retail_pricing": {
     "policy": "Site prices match Mango Power's public prices on mangopower.com. Do not use dealer, distributor or dropship sheets.",
     "checked": "2026-12-07",
-    "mango_s_1200_kit": { "price": 2499, "compare_at": 3224 },
-    "mango_power_e": { "price": 1499, "compare_at": 4250 }
+    "mango_s_1200_kit": {
+      "price": 2499,
+      "compare_at": 3224
+    },
+    "mango_power_e": {
+      "price": 1499,
+      "compare_at": 4250
+    },
+    "display": "Site shows price plus 'Save $X' (Mango regular minus sale). No crossed-out former price."
   },
   "withheld_claims": [
     "Mango's '$420 a year / $10,000+ lifetime' savings figure (based on $0.18/kWh, not SDG&E rates)",

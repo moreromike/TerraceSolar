@@ -41,20 +41,19 @@ window.SITE_CONFIG = {
   },
 
   purchase: {
-    ctaText: "Verify my home",
-    ctaTextLong: "Verify this kit for my home",
-    // false: orders come in through the form and you text the customer a payment link.
-    // true: after the form, customers pay by card on a secure Stripe checkout page.
+    // Button wording used everywhere: "Order now" (order form), "Get a free compatibility review"
+    // (review form), "Request a community assessment" (HOA form), "Text us" (opens a text message).
+    ctaText: "Order now",
+    ctaTextLong: "Order now",
+    // Orders come in through the form; we follow up by text. No online payments (drop-ship model).
     onlineCheckout: false,
     billReviewLink: ""                   // optional booking link. Empty = use the form
   },
 
   hoa: { briefingLink: "" },             // optional booking link for HOA briefings. Empty = use the form
 
-  // Professional installation, available on request
-  install: {
-    startingPrice: 99
-  },
+  // Installation is NOT offered. The site only asks whether people would want it (market test).
+  install: { interestOnly: true },
 
   pricesAreSamples: true,                // shows an "Estimated pricing" tag until you set false
 
@@ -83,6 +82,7 @@ window.SITE_CONFIG = {
         "4 x 300 W N-type TOPCon panels on angled stands",
         "One microinverter per panel, so shade on one panel doesn't drag down the rest",
         "Smart Gateway Lite included for zero-export control",
+        "Microinverters recognized to UL 3700, the plug-in solar safety standard, by Intertek",
         "Low-voltage DC, under 60 V, with rapid shutdown",
         "Track production in the Mango Power app over Wi-Fi"
       ],
@@ -94,10 +94,10 @@ window.SITE_CONFIG = {
       batteryNote: "This kit is solar only and doesn't connect to a Mango Power E. Need backup power? See the Mango Power E under individual parts.",
       warranty: "25 years on the microinverters. 3 years on the Smart Gateway Lite.",
       certifications: [
-        "Kit: UL 3700, CEC listed, CA Rule 21",
-        "Microinverters: UL 1741-SA/SB, IEEE 1547:2018, CSA C22.2",
+        "Microinverters: UL 3700 component recognition from Intertek for plug-in solar (Authorization to Mark issued September 7, 2026)",
+        "Microinverters: UL 1741-SA/SB, IEEE 1547:2018, CSA C22.2, CA Rule 21, CEC listed",
         "Microinverters: NEMA Type 6P / IP68, double-insulated (Class II)",
-        "Listings as published by Mango Power"
+        "UL 3700 recognition covers the microinverters, not every part of the kit. Listings as published by Mango Power."
       ]
     }
   ],
@@ -589,6 +589,27 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 .opt-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .opt > p{color:var(--muted)}
 .thanks{color:var(--ok,#1F7A4D);font-weight:600;font-size:.95rem}
+.btn svg{width:1.15em;height:1.15em;flex:none}
+.hero-price{margin-top:18px;color:rgba(255,255,255,.92);font-weight:600;font-size:1rem}
+.price-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.price-row .save-tag{margin-top:0}
+.kit-alt{display:block;margin-top:10px;font-weight:600;font-size:.95rem;color:var(--ink);text-underline-offset:4px}
+.kit-text{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-weight:600;font-size:.95rem;color:var(--ink);text-underline-offset:4px}
+.kit-text svg{width:16px;height:16px}
+.text-instead{justify-self:center}
+.cert-src{margin-top:14px}
+.calc-text{margin-top:12px;width:100%}
+.text-fab{position:fixed;right:20px;bottom:20px;z-index:55;display:none;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.text-fab svg{width:18px;height:18px}
+@media (min-width:900px){.text-fab{display:inline-flex}}
+.stay{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:clamp(24px,3vw,40px);display:grid;gap:18px;max-width:880px;margin:clamp(40px,6vw,64px) auto 0}
+.stay h3{font-size:clamp(1.4rem,2.4vw,1.8rem)}
+.stay-row{display:grid;gap:12px}
+@media (min-width:700px){.stay-row{grid-template-columns:1fr 1fr auto;align-items:end}}
+.stay label{font-weight:600;font-size:.95rem;display:block;margin-bottom:6px}
+.stay-fine{display:flex;gap:10px;align-items:flex-start;font-weight:400!important}
+.stay-fine input{margin-top:4px}
+.stay.sent .stay-row,.stay.sent .stay-fine{display:none}
 
 .install-cta{margin:clamp(32px,5vw,48px) auto 0;max-width:720px;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
 .install-cta p{display:grid;gap:4px}
@@ -850,7 +871,7 @@ footer p + p{margin-top:12px}
       <a href="#hoa">For HOAs</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <a class="btn btn-sun btn-sm js-check" href="#check" data-cta="short">Verify my home</a>
+    <a class="btn btn-sun btn-sm js-order" href="#check">Order now</a>
   </div>
 </header>
 
@@ -867,9 +888,10 @@ footer p + p{margin-top:12px}
       <h1>Solar for <em class="em">renters,</em> <em class="em">condos</em> and <em class="em">HOA communities</em>.</h1>
       <p class="hero-sub" data-bind="hero.subhead">No roof needed. A complete 1,200 W kit sets up on a patio, yard or balcony and plugs into a standard outlet.</p>
       <div class="hero-ctas">
-        <a class="btn btn-sun" href="#kits">Verify my home</a>
-        <a class="btn btn-glass" href="#how">See how it works</a>
+        <a class="btn btn-sun" href="#kits">See the kit</a>
+        <a class="btn btn-glass js-sms" href="#" data-sms="Hi Terrace Solar, I have a question about plug-in solar."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Text us</a>
       </div>
+      <p class="hero-price">Complete 1,200 W kit, $2,499. Free compatibility review before you buy.</p>
       <a class="hero-hoa" href="#hoa">Run an HOA or manage rentals? Request a free community assessment</a>
     </div>
   </div>
@@ -892,7 +914,7 @@ footer p + p{margin-top:12px}
       <li><b>No utility permission or fees</b><span>no interconnection application to SDG&amp;E</span></li>
       <li><b>Certified equipment only</b><span>tested by UL or an equivalent lab</span></li>
     </ul>
-    <p class="law-note">Live in an HOA or a managed community? Our <a href="#hoa">community program</a> helps your board or property manager approve plug-in solar for every resident. <span class="fine">General information, not legal advice.</span></p>
+    <p class="law-note">Live in an HOA or a managed community? Our <a href="#hoa">community program</a> helps your board or property manager approve plug-in solar for every resident. Until January 1, 2027, connecting a system still needs SDG&amp;E approval. <span class="fine">General information, not legal advice.</span></p>
   </div>
 </section>
 
@@ -1003,6 +1025,7 @@ footer p + p{margin-top:12px}
     <div class="cert-block">
       <h3>Certifications</h3>
       <div class="cert-grid" id="certList"></div>
+      <p class="fine cert-src">Source: <a href="https://www.mangopower.com/blogs/news/mango-power-s-pro-ul-3700-certification" target="_blank" rel="noopener">Mango Power S Pro achieves UL 3700 certification (Mango Power, September 17, 2026)</a>. The certification record is listed under Mango Power Tech Inc. in Intertek's directory.</p>
     </div>
     <div class="badges" id="badges">
       <div class="badge"><i aria-hidden="true">SD</i>Local San Diego business</div>
@@ -1096,14 +1119,14 @@ footer p + p{margin-top:12px}
     <div class="head">
       <p class="kicker">Choose your kit</p>
       <h2>Mango Power S. Everything you need in <em class="em">one box</em>.</h2>
-      <p class="lede">A complete 1,200 W plug-in solar kit, the most California allows per home. Choose the kit or just the parts you need, then request a free compatibility review before you buy.</p>
+      <p class="lede">A complete 1,200 W plug-in solar kit, the most California allows per home. Order the kit or just the parts you need, or get a free compatibility review first.</p>
       <p style="margin-top:18px"><span class="tag" id="sampleTag" hidden>Estimated pricing</span></p>
     </div>
     <div class="kit-grid" id="kitGrid"></div>
     <div class="parts">
       <div class="parts-head">
         <h3>Or choose individual parts</h3>
-        <p>Replacing a part, or want backup power? Add what you need and we'll confirm compatibility and pricing.</p>
+        <p>Replacing a part, or want backup power? Add it to your order and we'll confirm compatibility and pricing.</p>
       </div>
       <ul class="parts-grid" id="partsGrid"></ul>
     </div>
@@ -1121,7 +1144,7 @@ footer p + p{margin-top:12px}
         <p class="fine" id="sumNote"></p>
       </div>
       <div class="sum-right"><span class="sum-price" id="sumPrice"></span>
-      <a class="btn btn-sun" href="#install">Next: installation</a></div>
+      <a class="btn btn-sun js-order" href="#check">Order now</a></div>
     </div>
   </div>
 </section>
@@ -1132,7 +1155,7 @@ footer p + p{margin-top:12px}
     <div class="head">
       <p class="kicker">Installation</p>
       <h2>Easy enough to set up yourself.</h2>
-      <p class="lede">No roof work. Set the panels on their stands, plug in and pair the app. The gateway&#39;s clamp-on sensors go in your electrical panel, which we recommend leaving to an electrician. Or let us set it all up for you.</p>
+      <p class="lede">No roof work. Set the panels on their stands, plug in and pair the app. The gateway&#39;s clamp-on sensors go in your electrical panel, a step we recommend leaving to a licensed electrician.</p>
     </div>
     <div class="install-grid">
       <div class="opt">
@@ -1146,23 +1169,23 @@ footer p + p{margin-top:12px}
         <div class="box"><h4>What you'll need</h4><ul><li>A spot that gets several hours of direct sun</li><li>An outdoor outlet nearby</li><li>2.4 GHz Wi-Fi for the app</li><li>Access to your electrical panel for the gateway sensors</li></ul></div>
       </div>
       <div class="opt" id="installInterest">
-        <div class="opt-top"><h3>Professional installation</h3><span class="tag">Starting at <span class="js-install-price">$99</span></span></div>
-        <p>Prefer a hand? Installation is available on request. We'll set up the panels, plug everything in, coordinate the gateway sensors and set up the app with you.</p>
+        <div class="opt-top"><h3>Want installation help?</h3><span class="tag">Tell us</span></div>
+        <p>We&#39;re considering adding professional installation in San Diego County. It isn&#39;t offered yet. If you&#39;d want it, let us know and we&#39;ll tell you if it becomes available.</p>
         <ul>
-          <li>Available on request, starting at <span class="js-install-price">$99</span></li>
-          <li>Final price depends on your space and mounting</li>
-          <li>Scheduled after your kit arrives</li>
+          <li>No cost or commitment to ask</li>
+          <li>Helps us decide whether to offer it</li>
+          <li>Terrace Solar is not a licensed contractor</li>
         </ul>
         <label class="switch" for="installReq" style="margin-top:6px;padding-top:18px;border-top:1px solid var(--line)">
-          <span><b>Add installation to my request</b><br><span class="fine">We'll include installation details when we reach out.</span></span>
+          <span><b>I&#39;d want installation help</b><br><span class="fine">We&#39;ll note it with your order or review.</span></span>
           <input type="checkbox" id="installReq"><span class="track" aria-hidden="true"></span>
         </label>
-        <p class="thanks" id="ipThanks" role="status" hidden>Installation added to your request.</p>
+        <p class="thanks" id="ipThanks" role="status" hidden>Thanks. We noted that you&#39;d want installation help.</p>
       </div>
     </div>
     <div class="install-cta">
       <p><b id="instKit">Mango Power S 1,200 W</b><span id="instNote"></span></p>
-      <a class="btn btn-sun js-check" href="#check" data-cta="long">Verify this kit for my home</a>
+      <a class="btn btn-sun js-order" href="#check">Order now</a>
     </div>
   </div>
 </section>
@@ -1173,21 +1196,22 @@ footer p + p{margin-top:12px}
       <div class="head">
         <p class="kicker">Order your kit</p>
         <h2>Order now. We confirm it fits <em class="em">before you pay</em>.</h2>
-        <p class="lede">Send your order and we'll check your space, outlet and any HOA or landlord requirements, then text you a secure payment link. Want us to check first? Request a free compatibility review instead.</p>
+        <p class="lede">Send your order and we'll check your space, outlet and any HOA or landlord requirements, then text you to confirm. Want us to check first? Get a free compatibility review instead.</p>
       </div>
       <div class="paths">
-        <div class="path"><i>1</i><div><b>Ready to order?</b><p id="orderPathNote">Send your order. We'll confirm your kit and delivery, then text you a secure payment link.</p></div></div>
-        <div class="path"><i>2</i><div><b>Want us to check first?</b><p>Request a free compatibility review. Tell us about your space and we'll verify the equipment works for your home before you pay anything.</p></div></div>
-        <div class="path"><i>3</i><div><b>HOA or property manager?</b><p>Request a free community assessment. We'll help your board or team evaluate a consistent approach.</p></div></div>
+        <div class="path"><i>1</i><div><b>Order now</b><p id="orderPathNote">Send your order. We'll confirm your kit, delivery and next steps by text.</p></div></div>
+        <div class="path"><i>2</i><div><b>Free compatibility review</b><p>Tell us about your space and we'll verify the equipment works for your home before you buy.</p></div></div>
+        <div class="path"><i>3</i><div><b>HOA or community</b><p>Request a free community assessment. We'll help your board or team evaluate a consistent approach.</p></div></div>
       </div>
+      <a class="btn btn-glass js-sms text-instead" href="#" data-sms="Hi Terrace Solar, I'd like to order the Mango Power S kit."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Prefer to text? Text us</a>
     <form class="form" id="leadForm" name="lead" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
       <input type="hidden" name="form-name" value="lead">
       <p hidden><label>Leave this empty <input name="bot-field"></label></p>
       <fieldset>
         <legend class="sr">What would you like to do?</legend>
         <div class="seg">
-          <input type="radio" name="intent" id="in-ord" value="order" checked><label for="in-ord">Ready to order</label>
-          <input type="radio" name="intent" id="in-fit" value="compatibility-review"><label for="in-fit">Compatibility review</label>
+          <input type="radio" name="intent" id="in-ord" value="order" checked><label for="in-ord">Order now</label>
+          <input type="radio" name="intent" id="in-fit" value="compatibility-review"><label for="in-fit">Free compatibility review</label>
           <input type="radio" name="intent" id="in-hoa" value="community-assessment"><label for="in-hoa">HOA or community</label>
         </div>
       </fieldset>
@@ -1237,12 +1261,12 @@ footer p + p{margin-top:12px}
       <input type="hidden" name="kit_total" id="f-total">
       <input type="hidden" name="install_interest" id="f-install">
       <p class="err" id="formErr" role="alert"></p>
-      <button class="btn btn-sun" type="submit" id="formBtn">Place my order</button>
-      <p class="fine">Have photos of your space? Text them to <a class="js-sms" href="#">(619) 961-7234</a>. If you send a bill, cover your account number first. We only use what you send to review your request and contact you about it. No spam, ever.</p>
+      <button class="btn btn-sun" type="submit" id="formBtn">Send my order</button>
+      <p class="fine">Have photos of your space? Text them to <a class="js-sms" href="#">(619) 961-7234</a>. If you send a bill, cover your account number first. By sending this form you agree we can call or text you about your request. Message and data rates may apply; reply STOP to opt out. See our <a href="privacy.html">privacy policy</a>.</p>
       <p class="fine" id="fitNote">A compatibility review is free, preliminary guidance. It isn't a guarantee of electrical, structural, landlord, HOA or regulatory approval.</p>
       <div class="form-ok" role="status">
-        <h3 id="okTitle">Compatibility review requested.</h3>
-        <p style="color:#B8C0CC" id="okText">We'll review your space, follow up on anything we still need, and confirm whether this kit is compatible with your home before you buy.</p>
+        <h3 id="okTitle">Order received.</h3>
+        <p style="color:#B8C0CC" id="okText">We'll text you to confirm your kit, delivery and next steps.</p>
       </div>
     </form>
   </div>
@@ -1285,7 +1309,7 @@ footer p + p{margin-top:12px}
     <div class="head">
       <p class="kicker">FAQ</p>
       <h2>Good questions.</h2>
-      <p class="lede">Still curious? Text us at <a class="js-sms" href="#">(619) 961-7234</a>.</p>
+      <p class="lede">Still curious? Text us at <a class="js-sms" href="#" data-sms="Hi Terrace Solar, I have a question:">(619) 961-7234</a>.</p>
     </div>
     <div>
       <details><summary>Is plug-in solar legal in California?</summary>
@@ -1303,12 +1327,27 @@ footer p + p{margin-top:12px}
       <details><summary>How much will I save?</summary>
         <div class="ans">Every kilowatt-hour your home uses from your panels is one you don't buy from SDG&amp;E. Solar your home can't use at that moment isn't sent to the grid and earns nothing, so savings depend on your sun, your shade and how much power you use during the day. Try the calculator above, or request a compatibility review for an estimate based on your actual usage.</div></details>
       <details><summary>Is it safe?</summary>
-        <div class="ans">Kits use certified components and plug into a standard outdoor outlet. The DC side stays under 60 volts, each microinverter has rapid shutdown, and the system shuts off automatically if the grid goes down so line workers stay safe.</div></details>
+        <div class="ans">Kits use certified components and plug into a standard outdoor outlet. The microinverters have UL 3700 recognition from Intertek, the safety standard written for plug-in solar. The DC side stays under 60 volts, each microinverter has rapid shutdown, and the system shuts off automatically if the grid goes down so line workers stay safe.</div></details>
       <details><summary>What is the warranty?</summary>
         <div class="ans" id="faqWarranty"></div></details>
       <details><summary>Do I need an electrician?</summary>
-        <div class="ans">The panels simply plug into an outdoor outlet. The Smart Gateway Lite uses small clamp-on sensors that go around the main power lines inside your electrical panel. Nothing is cut or rewired, but because it means opening the panel, we recommend a licensed electrician do that step. If you need a dedicated outlet added, an electrician can do that too, and we'll tell you exactly what to ask for. Professional installation is available on request, starting at $99.</div></details>
+        <div class="ans">The panels simply plug into an outdoor outlet. The Smart Gateway Lite uses small clamp-on sensors that go around the main power lines inside your electrical panel. Nothing is cut or rewired, but because it means opening the panel, we recommend a licensed electrician do that step. If you need a dedicated outlet added, an electrician can do that too, and we'll tell you exactly what to ask for. We don&#39;t offer installation yet, but you can tell us you&#39;d want it in the Installation section above.</div></details>
     </div>
+  </div>
+  <div class="wrap">
+    <form class="stay" id="stayForm" name="text-updates" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+      <input type="hidden" name="form-name" value="text-updates">
+      <p hidden><label>Leave this empty <input name="bot-field"></label></p>
+      <div><p class="kicker">Not ready yet?</p><h3>Get plug-in solar updates by text.</h3><p class="lede" style="font-size:1rem;margin-top:8px">We&#39;ll text you when California&#39;s law takes effect, when prices change, and when installation help is available. A few texts, no spam.</p></div>
+      <div class="stay-row">
+        <div><label for="s-name">First name</label><input class="input" id="s-name" name="name" autocomplete="given-name"></div>
+        <div><label for="s-phone">Mobile number</label><input class="input" id="s-phone" name="phone" type="tel" autocomplete="tel"></div>
+        <button class="btn btn-sun" type="submit">Text me updates</button>
+      </div>
+      <label class="stay-fine fine"><input type="checkbox" id="s-ok" name="sms_consent" value="yes"> <span>I agree to get texts from Terrace Solar about plug-in solar. Up to 4 messages a month. Message and data rates may apply. Reply STOP to opt out. Consent isn&#39;t required to buy. <a href="privacy.html">Privacy policy</a>.</span></label>
+      <p class="err" id="stayErr" role="alert"></p>
+      <p class="thanks" id="stayThanks" role="status" hidden>You&#39;re on the list. We&#39;ll text you from (619) 961-7234.</p>
+    </form>
   </div>
 </section>
 
@@ -1323,10 +1362,11 @@ footer p + p{margin-top:12px}
     <div>
       <p>Plug-in solar and HOA community standards for <span data-bind="brand.serviceArea">San Diego County</span>.</p>
       <p>Savings shown are estimates. Actual results vary with sunlight, placement, your electricity use and your rate plan.</p>
-      <p>Whether a plug-in solar system may be used at a given address depends on state law, local electrical and building codes, your utility, and your lease or HOA rules. Installation is available on request. Nothing here is legal advice.</p>
+      <p>Whether a plug-in solar system may be used at a given address depends on state law, local electrical and building codes, your utility, and your lease or HOA rules. Terrace Solar does not currently offer installation and is not a licensed contractor. Nothing here is legal advice.</p>
       <p>Mango Power is a trademark of Mango Power Tech Inc. Product photos are from Mango Power. Product specs and listings are from the manufacturer and may change.</p>
       <p>Some images on this site, including illustrations and background graphics, were created with AI image tools in May 2026. They are for illustration only and may not accurately show a product's exact appearance, color, size, mounting or installed look. Rely on the written specifications and on what we confirm with you before you order.</p>
-      <p>&copy; <span id="yr"></span> Terrace Solar</p>
+      <p><a href="privacy.html">Privacy policy</a> &middot; <a href="privacy.html#california">Your California privacy rights</a></p>
+      <p>&copy; <span id="yr"></span> Terrace Solar LLC</p>
     </div>
   </div>
 </footer>
@@ -1335,8 +1375,9 @@ footer p + p{margin-top:12px}
 <div class="buybar" id="buybar" aria-label="Your selected kit">
   <a class="icon-btn js-sms" href="#" aria-label="Text us at (619) 961-7234"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></a>
   <div class="bb-info"><div class="bb-name" id="bbName">Mango Power S 1,200 W</div><div class="bb-total" id="bbTotal">$0</div></div>
-  <a class="btn btn-sun js-check" href="#check" data-cta="short">Verify my home</a>
+  <a class="btn btn-sun js-order" href="#check">Order now</a>
 </div>
+<a class="text-fab js-sms" href="#" data-sms="Hi Terrace Solar, I have a question about plug-in solar." aria-label="Text us at (619) 961-7234"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Text us</span></a>
 
 <script>
 (function(){
@@ -1355,7 +1396,15 @@ footer p + p{margin-top:12px}
   /* ---------- Text bindings and contact links ---------- */
   $$("[data-bind]").forEach(function(el){ var v = get(el.dataset.bind); if (v != null && v !== "") el.textContent = v; });
   $$(".js-tel").forEach(function(a){ a.href = "tel:" + digits(C.brand.phone); if (!a.classList.contains("icon-btn")) a.textContent = C.brand.phone; });
-  $$(".js-sms").forEach(function(a){ a.href = "sms:" + digits(C.brand.smsPhone); if (!a.classList.contains("icon-btn")) a.textContent = C.brand.smsPhone; });
+  function smsHref(body){ return "sms:" + digits(C.brand.smsPhone) + (body ? "?&body=" + encodeURIComponent(body) : ""); }
+  $$(".js-sms").forEach(function(a){
+    a.href = smsHref(a.dataset.sms || "");
+    if (/^\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}$/.test(a.textContent.trim())) a.textContent = C.brand.smsPhone;
+  });
+  document.addEventListener("click", function(e){
+    var a = e.target.closest && e.target.closest('a[href^="sms:"],a[href^="tel:"]');
+    if (a) trackEvent("Contact", { method: a.href.indexOf("sms:") === 0 ? "text" : "call", where: (a.closest("section,header,footer,.buybar") || {}).id || a.className });
+  });
   $$(".js-mail").forEach(function(a){ a.href = "mailto:" + C.brand.email; a.textContent = C.brand.email; });
   $$("[data-cta]").forEach(function(el){ el.textContent = el.dataset.cta === "long" ? C.purchase.ctaTextLong : C.purchase.ctaText; });
   if (C.purchase.onlineCheckout) $("#orderPathNote").textContent = "Check out securely by card. We'll text you to confirm delivery.";
@@ -1418,9 +1467,9 @@ footer p + p{margin-top:12px}
 
   /* ---------- Analytics helper ---------- */
   function trackEvent(name, data){
-    var standard = { Lead: 1, InitiateCheckout: 1, Purchase: 1 };
+    var standard = { Lead: 1, InitiateCheckout: 1, Purchase: 1, Contact: 1, ViewContent: 1 };
     try { if (window.fbq) { if (standard[name]) fbq("track", name, data || {}); else fbq("trackCustom", name, data || {}); } } catch (e) {}
-    try { if (window.gtag) gtag("event", name === "Lead" ? "generate_lead" : name === "InitiateCheckout" ? "begin_checkout" : name === "Purchase" ? "purchase" : name.replace(/([a-z])([A-Z])/g, "$1_$2").toLowerCase(), data || {}); } catch (e) {}
+    try { if (window.gtag) gtag("event", name === "Lead" ? "generate_lead" : name === "InitiateCheckout" ? "begin_checkout" : name === "Purchase" ? "purchase" : name === "Contact" ? "contact" : name === "ViewContent" ? "view_item" : name.replace(/([a-z])([A-Z])/g, "$1_$2").toLowerCase(), data || {}); } catch (e) {}
   }
 
   /* ---------- Kit state ---------- */
@@ -1432,7 +1481,7 @@ footer p + p{margin-top:12px}
   function batteryPrice(lineId){ var o = batteryOpt(lineById[lineId], state.battery[lineId]); return o ? o.price : 0; }
   function totalFor(lineId){ return sizeOf(lineId).price + batteryPrice(lineId); }
   function compareFor(lineId){ var s = sizeOf(lineId); return s.compareAt && s.compareAt > s.price ? s.compareAt + batteryPrice(lineId) : 0; }
-  function priceHtml(lineId){ var w = compareFor(lineId), t = totalFor(lineId); return (w ? '<s class="was"><span class="sr">Regular price </span>' + money(w) + '</s><span class="sr">Sale price </span>' : "") + money(t); }
+  function priceHtml(lineId){ return money(totalFor(lineId)); }
   function saveHtml(lineId){ var w = compareFor(lineId); return w ? '<span class="save-tag">Save ' + money(w - totalFor(lineId)) + '</span>' : ""; }
   function kitName(lineId){
     var l = lineById[lineId], s = sizeOf(lineId), k = state.battery[lineId];
@@ -1497,8 +1546,8 @@ footer p + p{margin-top:12px}
           sizesHtml +
           '<details class="box box-fold"' + (window.innerWidth >= 900 ? " open" : "") + '><summary>What\'s in the box</summary><ul class="box-list">' + s.contents.map(function(c){ return "<li>" + esc(c) + "</li>"; }).join("") + '</ul></details>' +
           battHtml +
-          '<div class="kit-foot"><div><div class="price">' + priceHtml(l.id) + '</div><div class="save-wrap">' + saveHtml(l.id) + '</div><p class="price-note">Set it up yourself, or get professional installation from ' + money(C.install.startingPrice) + '</p></div>' +
-            (C.lines.length > 1 ? '<button class="btn ' + (sel ? "btn-sun" : "btn-ghost") + '" type="button" data-select="' + l.id + '" aria-pressed="' + sel + '">' + (sel ? "Selected" : "Select this kit") + '</button>' : '<a class="btn btn-sun js-check kit-verify" href="#check">Verify this kit for my home</a>') + '</div>' +
+          '<div class="kit-foot"><div><div class="price-row"><div class="price">' + priceHtml(l.id) + '</div><div class="save-wrap">' + saveHtml(l.id) + '</div></div><p class="price-note kit-est">See your estimated bill savings in the calculator above.</p></div>' +
+            (C.lines.length > 1 ? '<button class="btn ' + (sel ? "btn-sun" : "btn-ghost") + '" type="button" data-select="' + l.id + '" aria-pressed="' + sel + '">' + (sel ? "Selected" : "Select this kit") + '</button>' : '<div><a class="btn btn-sun js-order kit-verify" href="#check">Order now</a><a class="kit-alt js-check kit-review" href="#check">Or get a free compatibility review</a><a class="kit-text js-sms" href="' + smsHref("Hi Terrace Solar, I have a question about the Mango Power S kit.") + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Questions? Text us</a></div>') + '</div>' +
         '</div>';
       grid.appendChild(card);
     });
@@ -1507,7 +1556,8 @@ footer p + p{margin-top:12px}
       $$('input[name="bt-' + l.id + '"]').forEach(function(r){ r.addEventListener("change", function(){ state.battery[l.id] = +r.value; state.line = l.id; kitPicked = true; refresh(); }); });
     });
     $$("[data-select]").forEach(function(btn){ btn.addEventListener("click", function(){ state.line = btn.dataset.select; kitPicked = true; refresh(); }); });
-    $$(".kit-verify").forEach(function(a){ a.addEventListener("click", goCheck); });
+    $$(".kit-verify").forEach(function(a){ a.addEventListener("click", goOrder); });
+    $$(".kit-review").forEach(function(a){ a.addEventListener("click", goCheck); });
     $$(".kit-thumb").forEach(function(b){ b.addEventListener("click", function(){ showPhoto(b.closest(".kit"), +b.dataset.i); }); });
   }
 
@@ -1515,7 +1565,7 @@ footer p + p{margin-top:12px}
   function updateCard(id){
     var l = lineById[id], s = sizeOf(id), card = document.querySelector('[data-card="' + id + '"]');
     if (!card) return;
-    var priceEl = card.querySelector(".price"); if (priceEl) priceEl.innerHTML = priceHtml(id);
+    var priceEl = card.querySelector(".price"); if (priceEl) priceEl.textContent = priceHtml(id);
     var saveEl = card.querySelector(".save-wrap"); if (saveEl) saveEl.innerHTML = saveHtml(id);
     if (l.battery) {
       var note = card.querySelector(".bt-note"), opt = batteryOpt(l, state.battery[id]);
@@ -1547,15 +1597,15 @@ footer p + p{margin-top:12px}
     setSelected();
     var name = kitName(state.line), total = totalFor(state.line);
     $("#sumName").textContent = name;
-    $("#sumPrice").innerHTML = priceHtml(state.line);
+    $("#sumPrice").innerHTML = priceHtml(state.line) + " " + saveHtml(state.line);
     $("#sumNote").textContent = C.purchase.onlineCheckout
       ? "Order online and pay securely by card. Delivered to homes in " + C.brand.serviceArea + "."
-      : "Next: a free compatibility review. We'll verify this kit works for your home before you buy.";
+      : "Order now, or get a free compatibility review first. We'll confirm this kit works for your home.";
     syncBar();
     $("#bbName").textContent = name;
     $("#kitPickName").textContent = name;
     $("#instKit").textContent = name + ": " + money(total);
-    $("#instNote").textContent = state.install ? "Professional installation added. We'll confirm the price with you." : "Free compatibility review before you buy. Installation is optional.";
+    $("#instNote").textContent = state.install ? "You'd want installation help. We'll note it." : "Set it up yourself. Want installation help? Let us know above.";
     $("#bbTotal").textContent = money(total);
     $("#f-kit").value = name;
     $("#f-total").value = total;
@@ -1568,14 +1618,13 @@ footer p + p{margin-top:12px}
   $("#faqWarranty").textContent = C.lines.map(function(l){ return l.name + ": " + l.warranty; }).join(" ");
 
   /* ---------- Installation on request ---------- */
-  $$(".js-install-price").forEach(function(el){ el.textContent = money(C.install.startingPrice); });
   $("#installReq").addEventListener("change", function(e){
     var on = e.target.checked;
-    state.install = on ? "requested (from " + money(C.install.startingPrice) + ")" : "";
+    state.install = on ? "would want installation help (not currently offered)" : "";
     $("#f-install").value = state.install;
     $("#ipThanks").hidden = !on;
     refresh();
-    if (on) trackEvent("InstallRequest", { startingPrice: C.install.startingPrice });
+    if (on) trackEvent("InstallInterest", {});
   });
 
   /* ---------- Savings calculator ----------
@@ -1675,8 +1724,10 @@ footer p + p{margin-top:12px}
         : '<p class="payback"><b>Payback would be long at this bill size</b><span>A compatibility review can tell you if it\'s worth it</span></p>') +
       growBlock + notes + '<hr>' +
       '<div class="rec"><div><p class="label">Your best match for a ' + spaceLabel + '</p><b>' + esc(l.name) + " " + z.label + (opt ? " + " + batt + " kWh battery" : "") + '</b></div>' +
-      '<button type="button" class="btn btn-sun" id="pickRec">See this kit</button></div>' +
+      '<button type="button" class="btn btn-sun" id="pickRec">See the kit</button></div>' +
+      '<a class="btn btn-ghost js-sms calc-text" href="' + smsHref("Hi Terrace Solar, my SDG&E bill is about " + money(bill) + " a month on " + plan.label + ". Your calculator estimated about " + money(sav) + " a year in savings. Can you confirm it for my home?") + '">Text me a personal estimate</a>' +
       '<p class="fine">Estimate only, not actual savings. Based on a typical San Diego year of sun with panels on their stands facing south or west, SDG&amp;E ' + esc(plan.label) + ' published rate tables, and a typical daily usage pattern for your bill. Your results depend on sun, shade, placement, when you use power and your plan. Rates are the SDG&amp;E published energy prices. If your generation comes from San Diego Community Power or Clean Energy Alliance, your total price will differ. Price before tax and delivery.</p>';
+    $$(".kit-est").forEach(function(el){ el.textContent = sav > 0 ? "Estimated bill savings: about " + money(sav / 12) + " a month on a " + money(bill) + " bill (" + plan.label + ")." : "See your estimated bill savings in the calculator above."; });
     $("#pickRec").addEventListener("click", function(){
       state.line = "mango-s"; state.size["mango-s"] = sizeId; kitPicked = true; refresh();
       $("#kits").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
@@ -1692,15 +1743,15 @@ footer p + p{margin-top:12px}
     var pp = $("#partsPick"); pp.hidden = !names.length; pp.textContent = names.length ? "Parts: " + names.join(", ") : "";
     $$(".part").forEach(function(li){
       var on = partsChosen.indexOf(li.dataset.part) > -1, b = li.querySelector(".btn");
-      li.classList.toggle("added", on); b.textContent = on ? "Added to request" : "Add to request"; b.setAttribute("aria-pressed", on);
+      li.classList.toggle("added", on); b.textContent = on ? "Added to order" : "Add to order"; b.setAttribute("aria-pressed", on);
     });
   }
   $("#partsGrid").innerHTML = C.products.map(function(p){
     var icon = p.fit === "contain";
-    var price = typeof p.price === "number" ? (p.compareAt && p.compareAt > p.price ? '<s class="was"><span class="sr">Regular price </span>' + money(p.compareAt) + '</s><span class="sr">Sale price </span>' : "") + money(p.price) : esc(p.price || "Ask for pricing");
+    var price = typeof p.price === "number" ? money(p.price) + (p.compareAt && p.compareAt > p.price ? ' <span class="save-tag">Save ' + money(p.compareAt - p.price) + '</span>' : "") : esc(p.price || "Ask for pricing");
     return '<li class="part" data-part="' + p.id + '"><div class="part-fig"><img src="' + esc(p.img) + '" alt="' + esc(p.name) + '"' + (icon ? ' class="contain"' : '') + ' loading="lazy" decoding="async"></div>' +
       '<div class="part-body"><h4>' + esc(p.name) + '</h4><p>' + esc(p.desc) + '</p><p class="part-price">' + price + '</p>' +
-      '<button type="button" class="btn btn-ghost" aria-pressed="false">Add to request</button></div></li>';
+      '<button type="button" class="btn btn-ghost" aria-pressed="false">Add to order</button></div></li>';
   }).join("");
   $$(".part .btn").forEach(function(b){ b.addEventListener("click", function(){
     var id = b.closest(".part").dataset.part, i = partsChosen.indexOf(id);
@@ -1713,7 +1764,12 @@ footer p + p{margin-top:12px}
     trackEvent("CompatibilityReviewStart", { kit: kitName(state.line) });
     $("#in-fit").checked = true; syncIntent();
   }
-  $$(".js-check").forEach(function(a){ a.addEventListener("click", goCheck); });
+  function goOrder(){
+    trackEvent("InitiateCheckout", { content_name: kitName(state.line), value: totalFor(state.line), currency: "USD" });
+    $("#in-ord").checked = true; syncIntent();
+  }
+  $$(".js-check").forEach(function(a){ if (!a.classList.contains("kit-review")) a.addEventListener("click", goCheck); });
+  $$(".js-order").forEach(function(a){ if (!a.classList.contains("kit-verify")) a.addEventListener("click", goOrder); });
   $$(".js-hoa").forEach(function(a){ a.addEventListener("click", function(e){
     if (isSet(C.hoa.briefingLink)) { e.preventDefault(); window.open(C.hoa.briefingLink, "_blank", "noopener"); return; }
     $("#in-hoa").checked = true; syncIntent();
@@ -1723,7 +1779,7 @@ footer p + p{margin-top:12px}
   var form = $("#leadForm");
   function syncIntent(){
     var ord = $("#in-ord").checked, hoa = $("#in-hoa").checked;
-    $("#formBtn").textContent = hoa ? "Request a community assessment" : ord ? (C.purchase.onlineCheckout ? "Continue to secure checkout" : "Place my order") : "Request my compatibility review";
+    $("#formBtn").textContent = hoa ? "Request a community assessment" : ord ? (C.purchase.onlineCheckout ? "Continue to secure checkout" : "Send my order") : "Request my free review";
     $("#rowsHoa").hidden = !hoa; $("#rowsHome").hidden = hoa || ord; $("#kitPick").hidden = hoa;
     $("#fitNote").hidden = ord;
     $("#f-community").required = hoa; $("#f-units").required = hoa;
@@ -1741,7 +1797,8 @@ footer p + p{margin-top:12px}
       trackEvent("Lead", { intent: intent });
       trackEvent(intent === "order" ? "OrderRequest" : intent === "community-assessment" ? "CommunityAssessmentRequest" : "CompatibilityReviewRequest", { kit: intent === "community-assessment" ? "" : kitName(state.line) });
       if (intent === "order" && C.purchase.onlineCheckout) { startCheckout(data); return; }
-      if (intent === "order") { $("#okTitle").textContent = "Order received."; $("#okText").textContent = "We'll text you to confirm your kit, delivery and payment."; }
+      if (intent === "order") { $("#okTitle").textContent = "Order received."; $("#okText").textContent = "We'll text you to confirm your kit, delivery and next steps."; }
+      if (intent === "compatibility-review") { $("#okTitle").textContent = "Review requested."; $("#okText").textContent = "We'll review your space, follow up on anything we still need, and confirm whether this kit works for your home before you buy."; }
       if (intent === "community-assessment") { $("#okTitle").textContent = "Request received."; $("#okText").textContent = "We'll reach out to set up your community assessment."; }
       form.classList.add("sent");
     };
@@ -1791,6 +1848,27 @@ footer p + p{margin-top:12px}
       setTimeout(function(){ $("#check").scrollIntoView(); }, 300);
     }
   })();
+
+  /* ---------- Retargeting: kit section viewed ---------- */
+  var kitSeen = false;
+  new IntersectionObserver(function(en){ if (en[0].isIntersecting && !kitSeen) { kitSeen = true; trackEvent("ViewContent", { content_name: kitName(state.line), value: totalFor(state.line), currency: "USD" }); } }, { threshold: 0.3 }).observe($("#kits"));
+
+  /* ---------- "Not ready yet" text updates sign-up ---------- */
+  var stay = $("#stayForm");
+  stay.addEventListener("submit", function(e){
+    e.preventDefault();
+    var err = $("#stayErr"); err.textContent = "";
+    var ph = $("#s-phone").value.replace(/\D/g, "");
+    if (!$("#s-name").value.trim() || ph.length < 10) { err.textContent = "Please add your name and a 10-digit mobile number."; return; }
+    if (!$("#s-ok").checked) { err.textContent = "Please check the box so we can text you."; return; }
+    var data = new FormData(stay);
+    var ok = function(){ trackEvent("Lead", { intent: "text-updates" }); stay.classList.add("sent"); $("#stayThanks").hidden = false; };
+    if (C.leadForm.netlify && /terracesolar\.com$|netlify\.app$/.test(location.hostname)) {
+      fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(data).toString() })
+        .then(function(r){ if (!r.ok) throw new Error(r.status); ok(); })
+        .catch(function(){ err.textContent = "That didn't go through. Please try again, or text us at " + C.brand.smsPhone + "."; });
+    } else { console.warn("Preview mode: sign-ups are saved only on the live site."); ok(); }
+  });
 
   /* ---------- Mobile buy bar: show after hero, hide at final CTA ---------- */
   var bar = $("#buybar"), heroGone = false, atEnd = false;
