@@ -1153,14 +1153,6 @@ footer p + p{margin-top:12px}
       </div>
       <figure class="art art-batt"><img src="https://cdn.shopify.com/s/files/1/0673/9420/8058/files/3_dfcdc65f-59bc-4e8a-92a5-20aaebf1b16e.png?width=900" width="900" height="900" alt="Mango Power E home backup power station" loading="lazy" decoding="async" style="max-width:360px;margin:0 auto"><figcaption>Sold separately. Runtime depends on what you power.</figcaption></figure>
     </div>
-    <div class="summary">
-      <div>
-        <b id="sumName">Mango Power S 1,200 W</b>
-        <p class="fine" id="sumNote"></p>
-      </div>
-      <div class="sum-right"><span class="sum-price" id="sumPrice"></span>
-      <a class="btn btn-sun js-order" href="#check">Order now</a></div>
-    </div>
   </div>
 </section>
 
@@ -1620,12 +1612,7 @@ footer p + p{margin-top:12px}
     setSelected();
     var name = kitName(state.line), total = totalFor(state.line), extras = addOnTotal(), grand = total + extras;
     var label = name + chosenNames().map(function(n){ return " + " + n; }).join("");
-    $("#sumName").textContent = label;
-    $("#sumPrice").innerHTML = extras ? money(grand) : priceHtml(state.line) + " " + saveHtml(state.line);
     $$(".order-total").forEach(function(el){ el.hidden = !extras; el.textContent = "Order total: " + money(grand) + " (kit " + money(total) + " + add-ons " + money(extras) + ")"; });
-    $("#sumNote").textContent = C.purchase.onlineCheckout
-      ? "Order online and pay securely by card. Delivered to homes in " + C.brand.serviceArea + "."
-      : "Order now, or get a free compatibility review first. We'll confirm this kit works for your home.";
     syncBar();
     $("#bbName").textContent = label;
     $("#kitPickName").textContent = name;
