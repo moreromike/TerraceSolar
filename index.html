@@ -598,6 +598,15 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 .hero-price{margin-top:18px;color:rgba(255,255,255,.92);font-weight:600;font-size:1rem}
 .price-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
 .price-label{font-size:.86rem;font-weight:600;color:var(--muted);margin-bottom:6px}
+.addon{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:14px 16px;border:1.5px solid var(--line);border-radius:var(--radius-sm);cursor:pointer;background:var(--bg)}
+.addon:has(input:checked){border-color:var(--sun)}
+.addon input{margin-top:4px;width:18px;height:18px;flex:none;accent-color:var(--sun)}
+.addon b{display:block}
+.addon .addon-price{font-weight:700;white-space:nowrap}
+.addon .fine{display:block;margin-top:4px}
+.order-total{margin-top:12px;font-weight:700;font-size:1.05rem}
+.batt-buy{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 16px;margin-top:18px}
+.batt-buy .price{font-size:1.8rem}
 .price-row .save-tag{margin-top:0}
 .kit-alt{display:block;margin-top:10px;font-weight:600;font-size:.95rem;color:var(--ink);text-underline-offset:4px}
 .kit-text{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-weight:600;font-size:.95rem;color:var(--ink);text-underline-offset:4px}
@@ -1139,6 +1148,8 @@ footer p + p{margin-top:12px}
         <p class="kicker">Backup power, sold separately</p>
         <h3>Keep the lights on in an outage.</h3>
         <p>The Mango Power E is a separate home backup power station: a 3.5 kWh LFP battery with 3,000 W of output, expandable to 14 kWh. Charge it from the wall and use it in an outage. It doesn&#39;t connect to or store power from the plug-in solar kit.</p>
+        <div class="batt-buy"><div class="price-row"><div class="price js-mango-e-price"></div><div class="js-mango-e-save"></div></div><button type="button" class="btn btn-sun batt-add" data-part="mango-e" aria-pressed="false">Add to order</button></div>
+        <p class="fine" style="margin-top:8px">We&#39;ll confirm availability when we follow up on your order.</p>
       </div>
       <figure class="art art-batt"><img src="https://cdn.shopify.com/s/files/1/0673/9420/8058/files/3_dfcdc65f-59bc-4e8a-92a5-20aaebf1b16e.png?width=900" width="900" height="900" alt="Mango Power E home backup power station" loading="lazy" decoding="async" style="max-width:360px;margin:0 auto"><figcaption>Sold separately. Runtime depends on what you power.</figcaption></figure>
     </div>
@@ -1260,6 +1271,7 @@ footer p + p{margin-top:12px}
       <input type="hidden" name="kit" id="f-kit">
       <input type="hidden" name="individual_parts" id="f-parts">
       <input type="hidden" name="kit_total" id="f-total">
+      <input type="hidden" name="order_total" id="f-order-total">
       <input type="hidden" name="install_interest" id="f-install">
       <p class="err" id="formErr" role="alert"></p>
       <button class="btn btn-sun" type="submit" id="formBtn">Send my order</button>
@@ -1482,6 +1494,16 @@ footer p + p{margin-top:12px}
   function totalFor(lineId){ return sizeOf(lineId).price + batteryPrice(lineId); }
   function compareFor(lineId){ var s = sizeOf(lineId); return s.compareAt && s.compareAt > s.price ? s.compareAt + batteryPrice(lineId) : 0; }
   function priceHtml(lineId){ return money(totalFor(lineId)); }
+  function productById(id){ return C.products.filter(function(p){ return p.id === id; })[0]; }
+  function chosen(){ return (typeof partsChosen !== "undefined" && partsChosen) ? partsChosen : []; }
+  function chosenNames(){ return C.products.filter(function(p){ return chosen().indexOf(p.id) > -1; }).map(function(p){ return p.name.replace(/ backup power station$/, ""); }); }
+  function addOnTotal(){ return C.products.reduce(function(sum, p){ return sum + (chosen().indexOf(p.id) > -1 && typeof p.price === "number" ? p.price : 0); }, 0); }
+  function addonHtml(){
+    var e = productById("mango-e"); if (!e || typeof e.price !== "number") return "";
+    return '<label class="addon"><input type="checkbox" data-part="mango-e"><span><b>Add a Mango Power E backup station <span class="addon-price">+' + money(e.price) + '</span></b>' +
+      '<span class="fine">Separate home backup power: 3.5 kWh, 3,000 W. It doesn&#39;t connect to the solar kit. We&#39;ll confirm availability.</span></span></label>' +
+      '<p class="order-total" hidden></p>';
+  }
   function saveHtml(lineId){ var w = compareFor(lineId); return w ? '<span class="save-tag">Save ' + money(w - totalFor(lineId)) + '</span>' : ""; }
   function kitName(lineId){
     var l = lineById[lineId], s = sizeOf(lineId), k = state.battery[lineId];
@@ -1546,7 +1568,7 @@ footer p + p{margin-top:12px}
           sizesHtml +
           '<details class="box box-fold"' + (window.innerWidth >= 900 ? " open" : "") + '><summary>What\'s in the box</summary><ul class="box-list">' + s.contents.map(function(c){ return "<li>" + esc(c) + "</li>"; }).join("") + '</ul></details>' +
           battHtml +
-          '<div class="kit-foot"><div><p class="price-label">Complete kit price</p><div class="price-row"><div class="price">' + priceHtml(l.id) + '</div><div class="save-wrap">' + saveHtml(l.id) + '</div></div><p class="price-note kit-est">See your estimated bill savings in the calculator above.</p></div>' +
+          '<div class="kit-foot"><div><p class="price-label">Complete kit price</p><div class="price-row"><div class="price">' + priceHtml(l.id) + '</div><div class="save-wrap">' + saveHtml(l.id) + '</div></div><p class="price-note kit-est">See your estimated bill savings in the calculator above.</p>' + addonHtml() + '</div>' +
             (C.lines.length > 1 ? '<button class="btn ' + (sel ? "btn-sun" : "btn-ghost") + '" type="button" data-select="' + l.id + '" aria-pressed="' + sel + '">' + (sel ? "Selected" : "Select this kit") + '</button>' : '<div><a class="btn btn-sun js-order kit-verify" href="#check">Order now</a><a class="kit-alt js-check kit-review" href="#check">Or get a free compatibility review</a><a class="kit-text js-sms" href="' + smsHref("Hi Terrace Solar, I have a question about the Mango Power S kit.") + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Questions? Text us</a></div>') + '</div>' +
         '</div>';
       grid.appendChild(card);
@@ -1558,6 +1580,7 @@ footer p + p{margin-top:12px}
     $$("[data-select]").forEach(function(btn){ btn.addEventListener("click", function(){ state.line = btn.dataset.select; kitPicked = true; refresh(); }); });
     $$(".kit-verify").forEach(function(a){ a.addEventListener("click", goOrder); });
     $$(".kit-review").forEach(function(a){ a.addEventListener("click", goCheck); });
+    $$(".addon input[data-part]").forEach(function(cb){ cb.addEventListener("change", function(){ togglePart(cb.dataset.part, cb.checked); }); });
     $$(".kit-thumb").forEach(function(b){ b.addEventListener("click", function(){ showPhoto(b.closest(".kit"), +b.dataset.i); }); });
   }
 
@@ -1595,20 +1618,23 @@ footer p + p{margin-top:12px}
   function refresh(){
     C.lines.forEach(function(l){ updateCard(l.id); });
     setSelected();
-    var name = kitName(state.line), total = totalFor(state.line);
-    $("#sumName").textContent = name;
-    $("#sumPrice").innerHTML = priceHtml(state.line) + " " + saveHtml(state.line);
+    var name = kitName(state.line), total = totalFor(state.line), extras = addOnTotal(), grand = total + extras;
+    var label = name + chosenNames().map(function(n){ return " + " + n; }).join("");
+    $("#sumName").textContent = label;
+    $("#sumPrice").innerHTML = extras ? money(grand) : priceHtml(state.line) + " " + saveHtml(state.line);
+    $$(".order-total").forEach(function(el){ el.hidden = !extras; el.textContent = "Order total: " + money(grand) + " (kit " + money(total) + " + add-ons " + money(extras) + ")"; });
     $("#sumNote").textContent = C.purchase.onlineCheckout
       ? "Order online and pay securely by card. Delivered to homes in " + C.brand.serviceArea + "."
       : "Order now, or get a free compatibility review first. We'll confirm this kit works for your home.";
     syncBar();
-    $("#bbName").textContent = name;
+    $("#bbName").textContent = label;
     $("#kitPickName").textContent = name;
-    $("#instKit").textContent = name + ": " + money(total);
+    $("#instKit").textContent = label + ": " + money(grand);
     $("#instNote").textContent = state.install ? "Installation help requested." : "Set it up yourself, or request installation help above.";
-    $("#bbTotal").textContent = money(total);
+    $("#bbTotal").textContent = money(grand);
     $("#f-kit").value = name;
     $("#f-total").value = total;
+    $("#f-order-total").value = grand;
     calc();
   }
 
@@ -1742,6 +1768,11 @@ footer p + p{margin-top:12px}
   /* ---------- Individual parts ---------- */
   var partsChosen = [];
   function syncParts(){
+    $$(".addon input[data-part], .batt-add").forEach(function(el){
+      var on = partsChosen.indexOf(el.dataset.part) > -1;
+      if (el.tagName === "INPUT") el.checked = on;
+      else { el.textContent = on ? "Added to order" : "Add to order"; el.setAttribute("aria-pressed", on); el.className = "btn " + (on ? "btn-ghost" : "btn-sun") + " batt-add"; }
+    });
     var names = C.products.filter(function(p){ return partsChosen.indexOf(p.id) > -1; }).map(function(p){ return p.name; });
     $("#f-parts").value = names.join(", ");
     var pp = $("#partsPick"); pp.hidden = !names.length; pp.textContent = names.length ? "Parts: " + names.join(", ") : "";
@@ -1749,7 +1780,17 @@ footer p + p{margin-top:12px}
       var on = partsChosen.indexOf(li.dataset.part) > -1, b = li.querySelector(".btn");
       li.classList.toggle("added", on); b.textContent = on ? "Added to order" : "Add to order"; b.setAttribute("aria-pressed", on);
     });
+    refresh();
   }
+  function togglePart(id, on){
+    var i = partsChosen.indexOf(id);
+    if (on === undefined) on = i < 0;
+    if (on && i < 0) { partsChosen.push(id); kitPicked = true; trackEvent("PartAdded", { part: id }); }
+    if (!on && i > -1) partsChosen.splice(i, 1);
+    syncParts();
+  }
+  $$(".batt-add").forEach(function(b){ b.addEventListener("click", function(){ togglePart(b.dataset.part); }); });
+  (function(){ var e = productById("mango-e"); if (e) { $$(".js-mango-e-price").forEach(function(el){ el.textContent = money(e.price); }); $$(".js-mango-e-save").forEach(function(el){ el.innerHTML = e.compareAt > e.price ? '<span class="save-tag">Save ' + money(e.compareAt - e.price) + '</span>' : ""; }); } })();
   $("#partsGrid").innerHTML = C.products.map(function(p){
     var icon = p.fit === "contain";
     var price = typeof p.price === "number" ? money(p.price) + (p.compareAt && p.compareAt > p.price ? ' <span class="save-tag">Save ' + money(p.compareAt - p.price) + '</span>' : "") : esc(p.price || "Ask for pricing");
@@ -1757,11 +1798,7 @@ footer p + p{margin-top:12px}
       '<div class="part-body"><h4>' + esc(p.name) + '</h4><p>' + esc(p.desc) + '</p><p class="part-price">' + price + '</p>' +
       '<button type="button" class="btn btn-ghost" aria-pressed="false">Add to order</button></div></li>';
   }).join("");
-  $$(".part .btn").forEach(function(b){ b.addEventListener("click", function(){
-    var id = b.closest(".part").dataset.part, i = partsChosen.indexOf(id);
-    if (i > -1) partsChosen.splice(i, 1); else { partsChosen.push(id); trackEvent("PartAdded", { part: id }); }
-    syncParts();
-  }); });
+  $$(".part .btn").forEach(function(b){ b.addEventListener("click", function(){ togglePart(b.closest(".part").dataset.part); }); });
 
   /* ---------- Order / HOA buttons ---------- */
   function goCheck(){
