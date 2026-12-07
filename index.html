@@ -1171,14 +1171,14 @@ footer p + p{margin-top:12px}
 <section class="sec final" id="check">
   <div class="wrap final-grid">
       <div class="head">
-        <p class="kicker">Free compatibility review</p>
-        <h2>We verify it works <em class="em">before you buy</em>.</h2>
-        <p class="lede">Tell us about your space. We'll review sunlight, mounting, your outlet and any HOA or landlord requirements, then confirm whether your kit is compatible with your home. Free, with no obligation.</p>
+        <p class="kicker">Order your kit</p>
+        <h2>Order now. We confirm it fits <em class="em">before you pay</em>.</h2>
+        <p class="lede">Send your order and we'll check your space, outlet and any HOA or landlord requirements, then text you a secure payment link. Want us to check first? Request a free compatibility review instead.</p>
       </div>
       <div class="paths">
-        <div class="path"><i>1</i><div><b>Compatibility review</b><p>Pick a kit and tell us about your space. We'll verify the equipment works for your home before you pay anything.</p></div></div>
-        <div class="path"><i>2</i><div><b>HOA or property manager?</b><p>Request a free community assessment. We'll help your board or team evaluate a consistent approach.</p></div></div>
-        <div class="path"><i>3</i><div><b>Already sure?</b><p id="orderPathNote">Send your order. We'll confirm your kit and delivery, then text you a secure payment link.</p></div></div>
+        <div class="path"><i>1</i><div><b>Ready to order?</b><p id="orderPathNote">Send your order. We'll confirm your kit and delivery, then text you a secure payment link.</p></div></div>
+        <div class="path"><i>2</i><div><b>Want us to check first?</b><p>Request a free compatibility review. Tell us about your space and we'll verify the equipment works for your home before you pay anything.</p></div></div>
+        <div class="path"><i>3</i><div><b>HOA or property manager?</b><p>Request a free community assessment. We'll help your board or team evaluate a consistent approach.</p></div></div>
       </div>
     <form class="form" id="leadForm" name="lead" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
       <input type="hidden" name="form-name" value="lead">
@@ -1186,9 +1186,9 @@ footer p + p{margin-top:12px}
       <fieldset>
         <legend class="sr">What would you like to do?</legend>
         <div class="seg">
-          <input type="radio" name="intent" id="in-fit" value="compatibility-review" checked><label for="in-fit">Compatibility review</label>
+          <input type="radio" name="intent" id="in-ord" value="order" checked><label for="in-ord">Ready to order</label>
+          <input type="radio" name="intent" id="in-fit" value="compatibility-review"><label for="in-fit">Compatibility review</label>
           <input type="radio" name="intent" id="in-hoa" value="community-assessment"><label for="in-hoa">HOA or community</label>
-          <input type="radio" name="intent" id="in-ord" value="order"><label for="in-ord">Ready to order</label>
         </div>
       </fieldset>
       <p class="kit-pick" id="kitPick">Kit: <b id="kitPickName">Mango Power S 1,200 W</b><span id="partsPick" hidden></span><a href="#kits">Change</a></p>
@@ -1237,7 +1237,7 @@ footer p + p{margin-top:12px}
       <input type="hidden" name="kit_total" id="f-total">
       <input type="hidden" name="install_interest" id="f-install">
       <p class="err" id="formErr" role="alert"></p>
-      <button class="btn btn-sun" type="submit" id="formBtn">Request my compatibility review</button>
+      <button class="btn btn-sun" type="submit" id="formBtn">Place my order</button>
       <p class="fine">Have photos of your space? Text them to <a class="js-sms" href="#">(619) 961-7234</a>. If you send a bill, cover your account number first. We only use what you send to review your request and contact you about it. No spam, ever.</p>
       <p class="fine" id="fitNote">A compatibility review is free, preliminary guidance. It isn't a guarantee of electrical, structural, landlord, HOA or regulatory approval.</p>
       <div class="form-ok" role="status">
