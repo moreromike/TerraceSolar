@@ -37,7 +37,7 @@ window.SITE_CONFIG = {
     videoMobile: "assets/video/terrace-hero-mobile.mp4",  // 540x960 vertical crop, ~2 MB, used on screens under 720px wide
     poster: "assets/video/terrace-hero-poster.jpg",       // shown while the video loads, and to visitors who turn off motion
     headline: "Solar for renters, condos and HOA communities.",
-    subhead: "No roof needed. Lightweight, semi-flexible panels hang on a balcony railing or window ledge and plug into a standard outlet."
+    subhead: "No roof needed. A complete 1,200 W kit sets up on a patio, yard or balcony and plugs into a standard outlet."
   },
 
   purchase: {
@@ -58,65 +58,61 @@ window.SITE_CONFIG = {
 
   pricesAreSamples: true,                // shows an "Estimated pricing" tag until you set false
 
+  // Product photos are served from Mango Power's own image https://cdn.shopify.com/s/files/1/0673/9420/8058/files/(cdn.shopify.com).
+  // Prices: price = what we charge; compareAt = the regular price shown crossed out (null hides it).
+  // Both currently match mangopower.com (checked Dec 7, 2026).
   lines: [
     {
-      id: "featherweight",
-      name: "Featherweight",
-      maker: "CraftStrom",
-      series: "CraftStrom Premium Line",
-      imageBg: "#A7A3A5",
-      bestFor: "Balcony railings and window ledges",
+      id: "mango-s",
+      name: "Mango Power S",
+      maker: "Mango Power",
+      series: "Mango Power S 120V Plug-In Solar Kit",
+      imageBg: "#FFFFFF",
+      bestFor: "Patios, yards, flat roofs and roomy balconies",
       // Photo gallery on the kit card. { size: true } shows the selected size's "what's in the box" photo.
       gallery: [
-        { src: "assets/img/kit/yard.webp", thumb: "assets/img/kit/yard-thumb.webp", alt: "CraftStrom Featherweight panels set up outdoors" },
+        { src: "https://cdn.shopify.com/s/files/1/0673/9420/8058/files/MangoPowerSPIPV1200WKit_1.png?width=1000", thumb: "https://cdn.shopify.com/s/files/1/0673/9420/8058/files/MangoPowerSPIPV1200WKit_1.png?width=160", alt: "Mango Power S kit: four solar panels on angled stands", fit: "contain" },
         { size: true, alt: "Everything in the box" },
-        { src: "assets/img/kit/stands.webp", thumb: "assets/img/kit/stands-thumb.webp", alt: "Featherweight panels on angled mounts, being set up by hand" },
-        { src: "assets/img/kit/flex.webp", thumb: "assets/img/kit/flex-thumb.webp", alt: "A semi-flexible Featherweight panel in the sun" },
-        { src: "assets/img/kit/battery.webp", thumb: "assets/img/kit/battery-thumb.webp", alt: "CraftStrom Plug&amp;Play battery in a living room" },
-        { src: "assets/img/kit/inverter.webp", thumb: "assets/img/kit/inverter-thumb.webp", alt: "CraftStrom 400 W smart inverter", fit: "contain" },
-        { src: "assets/img/kit/powermeter.webp", thumb: "assets/img/kit/powermeter-thumb.webp", alt: "CraftStrom PowerMeter with clamp-on sensors", fit: "contain", dark: true }
+        { src: "https://cdn.shopify.com/s/files/1/0673/9420/8058/files/5_f069a68e-c8d3-41a4-851d-c46c6887f90a.jpg?width=1000", thumb: "https://cdn.shopify.com/s/files/1/0673/9420/8058/files/5_f069a68e-c8d3-41a4-851d-c46c6887f90a.jpg?width=160", alt: "A Mango Power S panel on its stand on a patio" },
+        { src: "https://cdn.shopify.com/s/files/1/0673/9420/8058/files/97aa686129e58dffc7dcf5228aa90e03.jpg?width=1000", thumb: "https://cdn.shopify.com/s/files/1/0673/9420/8058/files/97aa686129e58dffc7dcf5228aa90e03.jpg?width=160", alt: "The kit's AC cable plugged into a standard outlet" },
+        { src: "https://cdn.shopify.com/s/files/1/0673/9420/8058/files/4_3a1e99cd-a6ce-4497-a699-113c3f16d7ce.png?width=1000", thumb: "https://cdn.shopify.com/s/files/1/0673/9420/8058/files/4_3a1e99cd-a6ce-4497-a699-113c3f16d7ce.png?width=160", alt: "Mango Power S microinverter", fit: "contain" },
+        { src: "https://cdn.shopify.com/s/files/1/0673/9420/8058/files/Gateway-_-02.jpg?width=1000", thumb: "https://cdn.shopify.com/s/files/1/0673/9420/8058/files/Gateway-_-02.jpg?width=160", alt: "Mango Power Smart Gateway Lite", fit: "contain" }
       ],
-      pitch: "Thin, semi-flexible panels with no heavy glass. Easy to carry, easy to hang, safer on a railing.",
+      pitch: "A complete 1,200 W plug-in kit in one box: four panels, one microinverter per panel, angled stands, cables and a zero-export gateway.",
       highlights: [
-        "About 9 lbs per panel and under a quarter inch thick",
-        "Bifacial panels: the back side also catches reflected light",
-        "400 W smart inverters, ETL listed to UL 1741 and IEEE 1547",
-        "PowerMeter keeps your solar power inside your home",
-        "Add a stackable battery, 1 to 4 kWh"
+        "4 x 300 W N-type TOPCon panels on angled stands",
+        "One microinverter per panel, so shade on one panel doesn't drag down the rest",
+        "Smart Gateway Lite included for zero-export control",
+        "Low-voltage DC, under 60 V, with rapid shutdown",
+        "Track production in the Mango Power app over Wi-Fi"
       ],
       sizes: [
-        { id: "fw-800",  label: "800 W",   watts: 800,  price: 2299, image: "assets/img/kit/contents-800.webp", thumb: "assets/img/kit/contents-800-thumb.webp",
-          contents: ["4 x 200 W bifacial semi-flexible panels", "4 x panel mounts", "2 x 400 W smart inverters", "1 x PowerMeter", "Inverter connector cable", "AC power cable"] },
-        { id: "fw-1200", label: "1,200 W", watts: 1200, price: 3238, image: "assets/img/kit/contents-1200.webp", thumb: "assets/img/kit/contents-1200-thumb.webp",
-          contents: ["6 x 200 W bifacial semi-flexible panels", "6 x panel mounts", "3 x 400 W smart inverters", "1 x PowerMeter", "2 x inverter connector cables", "AC power cable"] }
+        { id: "ms-1200", label: "1,200 W", watts: 1200, price: 2499, compareAt: 3224,
+          image: "https://cdn.shopify.com/s/files/1/0673/9420/8058/files/PIPV-_-02_9a9f0ee9-ac8b-4b65-af1d-119b0484071f.jpg?width=1000", thumb: "https://cdn.shopify.com/s/files/1/0673/9420/8058/files/PIPV-_-02_9a9f0ee9-ac8b-4b65-af1d-119b0484071f.jpg?width=160",
+          contents: ["4 x 300 W solar panels", "4 x microinverters, one per panel", "4 x mounting stands", "AC cables", "1 x Smart Gateway Lite with current sensors (zero-export)", "Mango Power monitoring app"] }
       ],
-      battery: {
-        name: "CraftStrom Plug&Play battery",
-        note: "Stackable 1 kWh LiFePO4 towers. Includes a smart base, a 600 W backup inverter with two outlets, and an NEC Smart Breaker.",
-        options: [ { kwh: 1, price: 1199 }, { kwh: 2, price: 1799 }, { kwh: 3, price: 2399 }, { kwh: 4, price: 2999 } ]
-      },
-      warranty: "10 years on panels. 20 years on inverters, PowerMeter and battery.",
+      batteryNote: "This kit is solar only and doesn't connect to a Mango Power E. Need backup power? See the Mango Power E under individual parts.",
+      warranty: "25 years on the microinverters. 3 years on the Smart Gateway Lite.",
       certifications: [
-        "Inverters: ETL listed to UL 1741 and IEEE 1547",
-        "Panels: CE, RoHS",
-        "PowerMeter: CE, FCC",
-        "Battery: UL, VDE"
+        "Kit: UL 3700, CEC listed, CA Rule 21",
+        "Microinverters: UL 1741-SA/SB, IEEE 1547:2018, CSA C22.2",
+        "Microinverters: NEMA Type 6P / IP68, double-insulated (Class II)",
+        "Listings as published by Mango Power"
       ]
     }
   ],
 
-  // Individual CraftStrom products, sold on their own. price: null shows "Ask for pricing" (don't guess).
+  // Individual Mango Power products, sold on their own. price: null shows "Ask for pricing" (don't guess).
+  // compareAt: regular price shown crossed out next to price.
   products: [
-    { id: "panel", name: "Featherweight 200 W panel", img: "assets/img/kit/flex.webp", price: null,
-      desc: "Bifacial and semi-flexible, about 9 lbs and under a quarter inch thick. Add panels or replace one." },
-    { id: "inverter", name: "400 W smart inverter", img: "assets/img/kit/inverter.webp", price: null,
-      desc: "Runs two panels. ETL listed to UL 1741 and IEEE 1547." },
-    { id: "powermeter", name: "PowerMeter", img: "assets/img/kit/powermeter.webp", price: null,
-      desc: "Keeps your solar power inside your home and tracks what you use." },
-    { id: "battery", name: "Plug&Play battery", img: "assets/img/kit/battery.webp", price: "From $1,199",
-      desc: "Stackable 1 kWh LiFePO4 towers, up to 4 kWh, with two backup outlets." },
-    { id: "mounts", name: "Mounts and cables", img: "assets/img/kit/mounts.webp", price: null,
-      desc: "Angled panel stands, connector and power cables." }
+    { id: "mango-e", name: "Mango Power E backup power station", fit: "contain", img: "https://cdn.shopify.com/s/files/1/0673/9420/8058/files/3_dfcdc65f-59bc-4e8a-92a5-20aaebf1b16e.png?width=600", price: 1499, compareAt: 4250,
+      desc: "Separate home backup power: 3.5 kWh LFP battery, 3,000 W output, expandable to 14 kWh. 10-year warranty. Doesn't connect to the plug-in solar kit." },
+    { id: "gateway", name: "Smart Gateway Lite", fit: "contain", img: "https://cdn.shopify.com/s/files/1/0673/9420/8058/files/Gateway-_-02.jpg?width=600", price: null,
+      desc: "Zero-export control and whole-home energy monitoring. Already included with the kit." },
+    { id: "microinverter", name: "Mango Power S microinverter", fit: "contain", img: "https://cdn.shopify.com/s/files/1/0673/9420/8058/files/4_3a1e99cd-a6ce-4497-a699-113c3f16d7ce.png?width=600", price: null,
+      desc: "Replacement microinverter. Runs one panel. IP68, 25-year warranty." },
+    { id: "cables", name: "Stands and cables", img: "https://cdn.shopify.com/s/files/1/0673/9420/8058/files/5_f069a68e-c8d3-41a4-851d-c46c6887f90a.jpg?width=600", price: null,
+      desc: "Replacement mounting stands and AC cables for the kit." }
   ],
 
   calculator: {
@@ -164,11 +160,12 @@ window.SITE_CONFIG = {
 
   images: {
     // Paste image URLs here. Empty = a labeled placeholder shows instead.
-    "reveal-panels": "assets/img/reveal-panels.jpg", "reveal-inverter": "assets/img/reveal-inverter.jpg",
-    "reveal-meter": "assets/img/reveal-meter.jpg", "reveal-battery": "assets/img/reveal-battery.jpg",
+    "reveal-panels": "https://cdn.shopify.com/s/files/1/0673/9420/8058/files/5_f069a68e-c8d3-41a4-851d-c46c6887f90a.jpg?width=1200",
+    "reveal-inverter": "https://cdn.shopify.com/s/files/1/0673/9420/8058/files/4_3a1e99cd-a6ce-4497-a699-113c3f16d7ce.png?width=1000",
+    "reveal-meter": "https://cdn.shopify.com/s/files/1/0673/9420/8058/files/Gateway-_-02.jpg?width=1000",
+    "reveal-app": "https://cdn.shopify.com/s/files/1/0673/9420/8058/files/97.jpg?width=1200",
     "install-video": "assets/img/diy-plug-in.jpg",     // swap for a short install video (.mp4) when you have one
     // kit card photos are set on each kit size below (image) with a matching background color (imageBg)
-    "badge-craftstrom": ""
   },
 
   showAuthorizedBadges: true,     // keep true only once both authorizations are confirmed in writing
@@ -189,7 +186,7 @@ window.SITE_CONFIG = {
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Terrace Solar">
 <meta property="og:title" content="Terrace Solar | Solar for renters, condos and HOA communities">
-<meta property="og:description" content="Plug-in solar for San Diego balconies, patios, window ledges and yards, and a free standards program for HOAs.">
+<meta property="og:description" content="Plug-in solar for San Diego patios, yards and balconies, and a free standards program for HOAs.">
 <meta property="og:url" content="https://www.terracesolar.com/">
 <meta property="og:image" content="https://www.terracesolar.com/assets/video/terrace-hero-poster.jpg">
 <meta property="og:locale" content="en_US">
@@ -543,6 +540,9 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 .kit-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:22px;border-top:1px solid var(--line)}
 .price{font-family:var(--display);font-weight:700;font-size:2.1rem;letter-spacing:-0.02em;line-height:1}
 .price-note{font-size:.86rem;color:var(--muted);margin-top:6px}
+.was{font-size:.55em;font-weight:600;color:var(--muted);text-decoration:line-through;margin-right:.35em;letter-spacing:0}
+.save-tag{display:inline-block;font-size:.8rem;font-weight:700;color:#fff;background:#B42318;border-radius:999px;padding:3px 10px;margin-top:8px}
+.part-price .was{font-size:.85em}
 .summary{margin-top:28px;background:var(--night);color:#F2F3F5;border-radius:var(--radius-lg);padding:24px clamp(24px,3vw,36px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px}
 .summary b{font-family:var(--display);font-size:1.25rem;letter-spacing:-0.01em;display:block}
 .summary .fine{color:#B8C0CC;margin-top:4px}
@@ -563,7 +563,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 .parts-head h3{font-size:clamp(1.4rem,2.6vw,1.8rem);letter-spacing:-0.03em}
 .parts-head p{color:var(--muted);margin-top:10px}
 .parts-grid{list-style:none;margin:0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
-@media (min-width:1000px){.parts-grid{grid-template-columns:repeat(5,1fr)}}
+@media (min-width:1000px){.parts-grid{grid-template-columns:repeat(4,1fr)}}
 .part{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s}
 .part.added{border-color:var(--sun)}
 .part-fig{aspect-ratio:4/3;background:#fff;display:grid;place-items:center;overflow:hidden}
@@ -856,13 +856,13 @@ footer p + p{margin-top:12px}
 <!-- 1. HERO: full-screen background video -->
 <section class="hero" id="top" aria-label="Introduction">
   <div class="hero-media">
-    <img id="heroPoster" src="" alt="Townhomes at sunrise with plug-in solar panels on a deck railing" fetchpriority="high" decoding="async">
+    <img id="heroPoster" src="" alt="Townhomes at sunrise with plug-in solar" fetchpriority="high" decoding="async">
     <video id="heroVideo" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true"></video>
   </div>
   <div class="hero-content">
     <div class="wrap">
       <h1>Solar for <em class="em">renters,</em> <em class="em">condos</em> and <em class="em">HOA communities</em>.</h1>
-      <p class="hero-sub" data-bind="hero.subhead">No roof needed. Lightweight, semi-flexible panels hang on a balcony railing or window ledge and plug into a standard outlet.</p>
+      <p class="hero-sub" data-bind="hero.subhead">No roof needed. A complete 1,200 W kit sets up on a patio, yard or balcony and plugs into a standard outlet.</p>
       <div class="hero-ctas">
         <a class="btn btn-sun" href="#kits">Verify my home</a>
         <a class="btn btn-glass" href="#how">See how it works</a>
@@ -899,18 +899,18 @@ footer p + p{margin-top:12px}
     <div class="head">
       <p class="kicker">What it is</p>
       <h2>Solar that works <em class="em">where rooftop solar can't</em>.</h2>
-      <p class="lede">Plug-in solar is a small solar system that hangs on a railing or window ledge and plugs into a regular outdoor outlet. No roof work, and it moves with you.</p>
+      <p class="lede">Plug-in solar is a small solar system that sits on its own stands on a patio, yard or balcony and plugs into a regular outdoor outlet. No roof work, and it moves with you.</p>
     </div>
     <div class="who-grid">
       <div class="who">
         <div class="who-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg></div>
         <h3>Renters</h3>
-        <p>Nothing is wired into the building. When you move, unplug it and take it with you.</p>
+        <p>Nothing is permanently wired into the building. When you move, unplug it and take it with you.</p>
       </div>
       <div class="who">
         <div class="who-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2"/></svg></div>
         <h3>Condo and townhome owners</h3>
-        <p>No shared roof needed. A sunny balcony, patio or window ledge is enough.</p>
+        <p>No shared roof needed. A sunny patio, yard or roomy balcony is enough.</p>
       </div>
       <div class="who">
         <div class="who-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 21h20M4 21V11l4-3 4 3v10M12 21V7l4-3 4 3v14"/></svg></div>
@@ -927,44 +927,45 @@ footer p + p{margin-top:12px}
     <div class="head">
       <p class="kicker">The equipment</p>
       <h2>Four parts. One simple system.</h2>
-      <p class="lede">Every kit comes as a matched set from one maker, so the parts are built and tested to work together.</p>
+      <p class="lede">Every kit is a matched set from Mango Power, so the parts are built and tested to work together.</p>
     </div>
   </div>
   <div class="reveal-track" id="revealTrack" style="--n:4">
     <div class="reveal-stage">
       <div class="wrap">
         <article class="reveal-item is-active">
-          <div class="reveal-fig" data-img="reveal-panels" data-label="Photo: two thin CraftStrom bifacial solar panels"></div>
+          <div class="reveal-fig" data-img="reveal-panels" data-label="Photo: a Mango Power S solar panel on its angled stand"></div>
           <div class="reveal-copy">
             <p class="kicker">Panels</p>
-            <h3>Light enough to lift with one hand.</h3>
-            <p>CraftStrom Featherweight panels are thin and semi-flexible, with no heavy glass, so they&#39;re easy to carry and easy on a railing.</p>
-            <div class="spec"><span class="chip">About 9 lbs each</span><span class="chip">Under 1/4 inch thick</span><span class="chip">Up to 1,200 W</span></div>
+            <h3>Four panels on their own stands.</h3>
+            <p>Mango Power S panels use N-type TOPCon cells and come with angled stands, so they sit on a patio, yard, flat roof or balcony floor and face the sun.</p>
+            <div class="spec"><span class="chip">4 x 300 W</span><span class="chip">Up to 24.8% cell efficiency</span><span class="chip">1,200 W total</span></div>
           </div>
         </article>
         <article class="reveal-item">
-          <div class="reveal-fig" data-img="reveal-inverter" data-label="Photo: CraftStrom 400 W smart inverter"></div>
+          <div class="reveal-fig" data-img="reveal-inverter" data-label="Photo: Mango Power S microinverter"></div>
           <div class="reveal-copy">
-            <p class="kicker">Inverter</p>
+            <p class="kicker">Microinverters</p>
             <h3>Turns sunlight into outlet power.</h3>
-            <p>Panels make one kind of electricity. Your home runs on another. An inverter is the small box that converts it, right at the panel.</p>
+            <p>Panels make one kind of electricity. Your home runs on another. Each panel gets its own small inverter that converts it, so shade on one panel doesn&#39;t slow down the others.</p>
+            <div class="spec"><span class="chip">One per panel</span><span class="chip">IP68 rated</span><span class="chip">25-year warranty</span></div>
           </div>
         </article>
         <article class="reveal-item">
-          <div class="reveal-fig" data-img="reveal-meter" data-label="Photo: CraftStrom PowerMeter with clamp-on sensors"></div>
+          <div class="reveal-fig" data-img="reveal-meter" data-label="Photo: Mango Power Smart Gateway Lite"></div>
           <div class="reveal-copy">
             <p class="kicker">Zero-export control</p>
             <h3>Your power stays in your home.</h3>
-            <p>A small smart meter watches what your home is using, and the panels make only that much. Nothing gets pushed back onto the grid. That's what "zero-export" means.</p>
+            <p>The included Smart Gateway Lite watches what your home is using, and the panels make only that much. Nothing gets pushed back onto the grid. That's what "zero-export" means.</p>
           </div>
         </article>
         <article class="reveal-item">
-          <div class="reveal-fig" data-img="reveal-battery" data-label="Photo: CraftStrom battery towers on their smart base"></div>
+          <div class="reveal-fig" data-img="reveal-app" data-label="Photo: the Mango Power app showing solar production"></div>
           <div class="reveal-copy">
-            <p class="kicker">Optional battery</p>
-            <h3>Save the afternoon sun for dinner time.</h3>
-            <p>A battery stores midday solar your home can't use right away and supplies it in the evening, when SDG&amp;E power costs the most. Its outlets can also run a few small devices in an outage.</p>
-            <div class="spec"><span class="chip">Featherweight kits</span><span class="chip">1 to 4 kWh</span></div>
+            <p class="kicker">The app</p>
+            <h3>See every watt you make.</h3>
+            <p>The Mango Power app shows what your panels are producing and what your home is using, in real time, over your 2.4 GHz Wi-Fi.</p>
+            <div class="spec"><span class="chip">Real-time production</span><span class="chip">Home energy use</span></div>
           </div>
         </article>
         <div class="reveal-dots" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span></div>
@@ -981,12 +982,12 @@ footer p + p{margin-top:12px}
       <p class="kicker">How it works</p>
       <h2>Three steps. No roof required.</h2>
     </div>
-    <figure class="art art-how"><img src="assets/img/graphics/how-it-works-1536.webp" srcset="assets/img/graphics/how-it-works-900.webp 900w, assets/img/graphics/how-it-works-1536.webp 1536w" sizes="(min-width:1120px) 1000px, 100vw" width="1536" height="740" alt="Illustration of solar panels on a balcony railing capturing sunlight, supplying power to the home, with energy monitoring at the electrical panel." loading="lazy" decoding="async"><figcaption>Illustration only. Equipment and electrical setup depend on your home.</figcaption></figure>
+    <figure class="art art-how"><img src="assets/img/graphics/how-it-works-1536.webp" srcset="assets/img/graphics/how-it-works-900.webp 900w, assets/img/graphics/how-it-works-1536.webp 1536w" sizes="(min-width:1120px) 1000px, 100vw" width="1536" height="740" alt="Illustration of plug-in solar panels capturing sunlight, supplying power to the home, with energy monitoring at the electrical panel." loading="lazy" decoding="async"><figcaption>Illustration only. Equipment and electrical setup depend on your home.</figcaption></figure>
     <ol class="steps">
       <li class="step">
         <div class="step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="11" rx="1.5"/><path d="M9 4v11M15 4v11M3 9.5h18M8 21l2-6M16 21l-2-6"/></svg></div>
         <h3>Mount it</h3>
-        <p>Hang the lightweight panels on a balcony railing or window ledge. Mounting depends on your space.</p>
+        <p>Set the panels on their stands in a sunny spot on your patio, yard or balcony.</p>
       </li>
       <li class="step">
         <div class="step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0V7zM12 17v5"/></svg></div>
@@ -1026,18 +1027,9 @@ footer p + p{margin-top:12px}
         <fieldset class="field">
           <legend>Where would the panels go?</legend>
           <div class="seg">
-            <input type="radio" name="space" id="sp-bal" value="balcony" checked><label for="sp-bal">Balcony</label>
-            <input type="radio" name="space" id="sp-win" value="window"><label for="sp-win">Window ledge</label>
-            <input type="radio" name="space" id="sp-pat" value="patio"><label for="sp-pat">Patio or yard</label>
-          </div>
-        </fieldset>
-        <fieldset class="field">
-          <legend>Battery</legend>
-          <div class="seg">
-            <input type="radio" name="cbatt" id="cb-0" value="0" checked><label for="cb-0">None</label>
-            <input type="radio" name="cbatt" id="cb-1" value="1"><label for="cb-1">1 kWh</label>
-            <input type="radio" name="cbatt" id="cb-2" value="2"><label for="cb-2">2 kWh</label>
-            <input type="radio" name="cbatt" id="cb-4" value="4"><label for="cb-4">4 kWh</label>
+            <input type="radio" name="space" id="sp-pat" value="patio" checked><label for="sp-pat">Patio or yard</label>
+            <input type="radio" name="space" id="sp-bal" value="balcony"><label for="sp-bal">Balcony</label>
+            <input type="radio" name="space" id="sp-roof" value="roof"><label for="sp-roof">Flat roof</label>
           </div>
         </fieldset>
         <fieldset class="field">
@@ -1068,29 +1060,29 @@ footer p + p{margin-top:12px}
   <div class="wrap">
     <div class="head">
       <p class="kicker">Choose your kit</p>
-      <h2>Featherweight. Solar light enough for a <em class="em">railing</em>.</h2>
-      <p class="lede">CraftStrom's semi-flexible panels weigh about 9 lbs each, with no heavy glass. Choose a complete kit or just the parts you need, then request a free compatibility review before you buy.</p>
+      <h2>Mango Power S. Everything you need in <em class="em">one box</em>.</h2>
+      <p class="lede">A complete 1,200 W plug-in solar kit, the most California allows per home. Choose the kit or just the parts you need, then request a free compatibility review before you buy.</p>
       <p style="margin-top:18px"><span class="tag" id="sampleTag" hidden>Estimated pricing</span></p>
     </div>
     <div class="kit-grid" id="kitGrid"></div>
     <div class="parts">
       <div class="parts-head">
         <h3>Or choose individual parts</h3>
-        <p>Adding panels, replacing a part, or adding a battery to a system you already have? Add what you need and we'll confirm compatibility and pricing.</p>
+        <p>Replacing a part, or want backup power? Add what you need and we'll confirm compatibility and pricing.</p>
       </div>
       <ul class="parts-grid" id="partsGrid"></ul>
     </div>
     <div class="batt-band">
       <div class="batt-copy">
-        <p class="kicker">Optional battery</p>
-        <h3>Save midday solar for the evening.</h3>
-        <p>Featherweight kits can add 1 to 4 kWh of stackable storage. It holds solar your home can&#39;t use right away for the evening, and its outlets can power a few compatible devices in an outage.</p>
+        <p class="kicker">Backup power, sold separately</p>
+        <h3>Keep the lights on in an outage.</h3>
+        <p>The Mango Power E is a separate home backup power station: a 3.5 kWh LFP battery with 3,000 W of output, expandable to 14 kWh. Charge it from the wall and use it in an outage. It doesn&#39;t connect to or store power from the plug-in solar kit.</p>
       </div>
-      <figure class="art art-batt"><img src="assets/img/graphics/battery-1536.webp" srcset="assets/img/graphics/battery-900.webp 900w, assets/img/graphics/battery-1536.webp 1536w" sizes="(min-width:1120px) 1000px, 100vw" width="1536" height="618" alt="Optional battery storing solar for later use, and its backup outlets powering a lamp and a laptop." loading="lazy" decoding="async"><figcaption>Optional equipment. Capacity, power limits and runtime vary by configuration.</figcaption></figure>
+      <figure class="art art-batt"><img src="https://cdn.shopify.com/s/files/1/0673/9420/8058/files/3_dfcdc65f-59bc-4e8a-92a5-20aaebf1b16e.png?width=900" width="900" height="900" alt="Mango Power E home backup power station" loading="lazy" decoding="async" style="max-width:360px;margin:0 auto"><figcaption>Sold separately. Runtime depends on what you power.</figcaption></figure>
     </div>
     <div class="summary">
       <div>
-        <b id="sumName">Featherweight 1,200 W</b>
+        <b id="sumName">Mango Power S 1,200 W</b>
         <p class="fine" id="sumNote"></p>
       </div>
       <div class="sum-right"><span class="sum-price" id="sumPrice"></span>
@@ -1105,7 +1097,7 @@ footer p + p{margin-top:12px}
     <div class="head">
       <p class="kicker">Installation</p>
       <h2>Easy enough to set up yourself.</h2>
-      <p class="lede">No roof work and no rewiring. Mount the panels, plug in and pair the app. Or let us set it up for you.</p>
+      <p class="lede">No roof work. Set the panels on their stands, plug in and pair the app. The gateway&#39;s clamp-on sensors go in your electrical panel, which we recommend leaving to an electrician. Or let us set it all up for you.</p>
     </div>
     <div class="install-grid">
       <div class="opt">
@@ -1116,11 +1108,11 @@ footer p + p{margin-top:12px}
           <li>How-to videos from the manufacturer</li>
           <li>Phone and text help from our local team</li>
         </ul>
-        <div class="box"><h4>What you'll need</h4><ul><li>A spot that gets several hours of direct sun</li><li>An outdoor outlet nearby</li><li>2.4 GHz Wi-Fi for the app</li></ul></div>
+        <div class="box"><h4>What you'll need</h4><ul><li>A spot that gets several hours of direct sun</li><li>An outdoor outlet nearby</li><li>2.4 GHz Wi-Fi for the app</li><li>Access to your electrical panel for the gateway sensors</li></ul></div>
       </div>
       <div class="opt" id="installInterest">
         <div class="opt-top"><h3>Professional installation</h3><span class="tag">Starting at <span class="js-install-price">$99</span></span></div>
-        <p>Prefer a hand? Installation is available on request. We'll mount the panels, plug everything in and set up the app with you.</p>
+        <p>Prefer a hand? Installation is available on request. We'll set up the panels, plug everything in, coordinate the gateway sensors and set up the app with you.</p>
         <ul>
           <li>Available on request, starting at <span class="js-install-price">$99</span></li>
           <li>Final price depends on your space and mounting</li>
@@ -1134,7 +1126,7 @@ footer p + p{margin-top:12px}
       </div>
     </div>
     <div class="install-cta">
-      <p><b id="instKit">Featherweight 1,200 W</b><span id="instNote"></span></p>
+      <p><b id="instKit">Mango Power S 1,200 W</b><span id="instNote"></span></p>
       <a class="btn btn-sun js-check" href="#check" data-cta="long">Verify this kit for my home</a>
     </div>
   </div>
@@ -1150,7 +1142,7 @@ footer p + p{margin-top:12px}
     </div>
     <div class="hoa-grid">
       <ol class="hoa-steps">
-        <li><div><h3>We show you the equipment</h3><p>See the panels, inverters and PowerMeter up close. We walk you through how the system works, how it mounts, how it comes off, how it&#39;s designed to protect railings and finishes, and the safety certifications behind it.</p></div></li>
+        <li><div><h3>We show you the equipment</h3><p>See the panels, microinverters and zero-export gateway up close. We walk you through how the system works, how the stands sit, how it comes down, how it&#39;s designed to protect decks and finishes, and the safety certifications behind it.</p></div></li>
         <li><div><h3>We help you set requirements</h3><p>Together we put simple guidelines in writing for placement, mounting, appearance and approved equipment, shaped around what your board and management need.</p></div></li>
         <li><div><h3>We handle the residents</h3><p>Residents get an option your board and management already know, so approvals move faster. We confirm each setup meets your requirements before it ships, and we&#39;re the one point of contact.</p></div></li>
       </ol>
@@ -1159,8 +1151,8 @@ footer p + p{margin-top:12px}
         <ul>
           <li>Free to the association</li>
           <li>You see and understand the equipment before anything goes up</li>
-          <li>Lightweight railing panels with no heavy glass</li>
-          <li>Removable mounting, reviewed with you in advance</li>
+          <li>Freestanding stands, with no roof work</li>
+          <li>Removable setup, reviewed with you in advance</li>
           <li>One familiar option, so resident requests move faster</li>
           <li>A consistent look across the community</li>
           <li>Certified components with zero-export control</li>
@@ -1181,7 +1173,7 @@ footer p + p{margin-top:12px}
     <div class="trust-grid">
       <div class="trust">
         <h3>Certified components</h3>
-        <p>Every kit is sold as a complete, matched system from one maker. We never mix panels and inverters from different brands.</p>
+        <p>Every kit is sold as a complete, matched Mango Power system. We never mix panels and inverters from different brands.</p>
       </div>
       <div class="trust">
         <h3>Zero-export protection</h3>
@@ -1192,13 +1184,12 @@ footer p + p{margin-top:12px}
         <ul id="warrantyList"></ul>
       </div>
     </div>
-    <ul class="perks"><li><img src="assets/img/graphics/icon-lightweight.webp" width="300" height="244" alt="" loading="lazy" decoding="async"><h3>Lightweight panels</h3><p>About 9 lbs per Featherweight panel</p></li><li><img src="assets/img/graphics/icon-no-roof.webp" width="300" height="244" alt="" loading="lazy" decoding="async"><h3>No shared roof</h3><p>Use a suitable sunny space</p></li><li><img src="assets/img/graphics/icon-removable.webp" width="300" height="244" alt="" loading="lazy" decoding="async"><h3>Removable options</h3><p>Mounting depends on your site</p></li><li><img src="assets/img/graphics/icon-monitoring.webp" width="300" height="244" alt="" loading="lazy" decoding="async"><h3>Energy monitoring</h3><p>See production and home use</p></li><li><img src="assets/img/graphics/icon-guidance.webp" width="300" height="244" alt="" loading="lazy" decoding="async"><h3>Local guidance</h3><p>Compatibility review before you buy</p></li></ul>
+    <ul class="perks"><li><img src="assets/img/graphics/icon-no-roof.webp" width="300" height="244" alt="" loading="lazy" decoding="async"><h3>No shared roof</h3><p>Use a suitable sunny space</p></li><li><img src="assets/img/graphics/icon-removable.webp" width="300" height="244" alt="" loading="lazy" decoding="async"><h3>Removable options</h3><p>Mounting depends on your site</p></li><li><img src="assets/img/graphics/icon-monitoring.webp" width="300" height="244" alt="" loading="lazy" decoding="async"><h3>Energy monitoring</h3><p>See production and home use</p></li><li><img src="assets/img/graphics/icon-guidance.webp" width="300" height="244" alt="" loading="lazy" decoding="async"><h3>Local guidance</h3><p>Compatibility review before you buy</p></li></ul>
     <div class="cert-block">
       <h3>Certifications</h3>
       <div class="cert-grid" id="certList"></div>
     </div>
     <div class="badges" id="badges">
-      <div class="badge"><span data-img="badge-craftstrom" data-badge="1"><i aria-hidden="true">&#10003;</i></span>Authorized CraftStrom Distributor</div>
       <div class="badge"><i aria-hidden="true">SD</i>Local San Diego business</div>
     </div>
   </div>
@@ -1216,23 +1207,23 @@ footer p + p{margin-top:12px}
       <details><summary>Is plug-in solar legal in California?</summary>
         <div class="ans">Yes, starting January 1, 2027. SB 868 lets homes use certified plug-in systems up to 1,200 watts with no utility permission or fees. The current law runs through January 1, 2030, and lawmakers can extend it. Lease and HOA rules still apply, and our community program helps HOAs and property managers set simple rules residents can follow.</div></details>
       <details><summary>Will it work in my apartment?</summary>
-        <div class="ans">If you have a balcony, patio, yard or window ledge that gets several hours of direct sun and an outdoor outlet nearby, likely yes. South and west facing spots work best. Our free bill review will tell you for sure.</div></details>
+        <div class="ans">If you have a patio, yard, flat roof or balcony with room for four panels on stands, several hours of direct sun and an outdoor outlet nearby, likely yes. South and west facing spots work best. Our free bill review will tell you for sure.</div></details>
       <details><summary>Do I need my landlord's or HOA's permission?</summary>
         <div class="ans">Usually it's a quick OK. Your lease and HOA rules still apply, so we make it easy. If your board has already reviewed our equipment, approval is usually quicker. If not, point your board or property manager to our community program and we'll work with them directly.</div></details>
       <details><summary>I'm on an HOA board. How does the community program work?</summary>
-        <div class="ans">We meet with your board or management team and walk through the equipment: how it works, how it mounts and comes off, how it&#39;s designed to protect the property, and its safety certifications. We help you put simple requirements in writing, then give residents one option you&#39;ve already reviewed. There&#39;s no cost to the association. Request a free community assessment below.</div></details>
+        <div class="ans">We meet with your board or management team and walk through the equipment: how it works, how it sets up and comes down, how it&#39;s designed to protect the property, and its safety certifications. We help you put simple requirements in writing, then give residents one option you&#39;ve already reviewed. There&#39;s no cost to the association. Request a free community assessment below.</div></details>
       <details><summary>Does it send power to the grid?</summary>
-        <div class="ans">No. Every kit includes zero-export control. A smart meter watches your home's use, and the system only makes what your home can use right then. With Featherweight, extra midday power can go into an optional battery.</div></details>
+        <div class="ans">No. Every kit includes the Smart Gateway Lite for zero-export control. It watches your home's use, and the system only makes what your home can use right then.</div></details>
       <details><summary>What if I move?</summary>
-        <div class="ans">Unplug it and take it with you. Nothing is wired into the building, so it goes where you go.</div></details>
+        <div class="ans">Unplug the panels, unclip the gateway sensors and take it all with you. Nothing is permanently wired into the building.</div></details>
       <details><summary>How much will I save?</summary>
         <div class="ans">Every kilowatt-hour your home uses from your panels is one you don't buy from SDG&amp;E. Solar your home can't use at that moment isn't sent to the grid and earns nothing, so savings depend on your sun, your shade and how much power you use during the day. Try the calculator above, or request a compatibility review for an estimate based on your actual usage.</div></details>
       <details><summary>Is it safe?</summary>
-        <div class="ans">Kits use certified components, plug into a standard outdoor outlet, and shut off automatically if the grid goes down. Featherweight panels have no heavy glass, which matters on a railing.</div></details>
+        <div class="ans">Kits use certified components and plug into a standard outdoor outlet. The DC side stays under 60 volts, each microinverter has rapid shutdown, and the system shuts off automatically if the grid goes down so line workers stay safe.</div></details>
       <details><summary>What is the warranty?</summary>
         <div class="ans" id="faqWarranty"></div></details>
       <details><summary>Do I need an electrician?</summary>
-        <div class="ans">Usually not. Most homes simply plug into an outdoor outlet. If yours needs a dedicated outlet added, any licensed electrician can do it, and we'll tell you exactly what to ask for. Prefer a hand with setup? Professional installation is available on request, starting at $99.</div></details>
+        <div class="ans">The panels simply plug into an outdoor outlet. The Smart Gateway Lite uses small clamp-on sensors that go around the main power lines inside your electrical panel. Nothing is cut or rewired, but because it means opening the panel, we recommend a licensed electrician do that step. If you need a dedicated outlet added, an electrician can do that too, and we'll tell you exactly what to ask for. Professional installation is available on request, starting at $99.</div></details>
     </div>
   </div>
 </section>
@@ -1261,7 +1252,7 @@ footer p + p{margin-top:12px}
           <input type="radio" name="intent" id="in-ord" value="order"><label for="in-ord">Ready to order</label>
         </div>
       </fieldset>
-      <p class="kit-pick" id="kitPick">Kit: <b id="kitPickName">Featherweight 1,200 W</b><span id="partsPick" hidden></span><a href="#kits">Change</a></p>
+      <p class="kit-pick" id="kitPick">Kit: <b id="kitPickName">Mango Power S 1,200 W</b><span id="partsPick" hidden></span><a href="#kits">Change</a></p>
       <div class="row">
         <div><label for="f-name">Name</label><input class="input" id="f-name" name="name" autocomplete="name" required></div>
         <div><label for="f-email">Email</label><input class="input" id="f-email" name="email" type="email" autocomplete="email" required></div>
@@ -1275,7 +1266,7 @@ footer p + p{margin-top:12px}
           <div><label for="f-own">Own or rent?</label>
             <select class="input" id="f-own" name="own_or_rent"><option value="">Choose one</option><option value="own">Own</option><option value="rent">Rent</option></select></div>
           <div><label for="f-space">Where would it go?</label>
-            <select class="input" id="f-space" name="space"><option value="balcony">Balcony</option><option value="window">Window ledge</option><option value="patio">Patio or yard</option><option value="other">Somewhere else</option><option value="not-sure">Not sure</option></select></div>
+            <select class="input" id="f-space" name="space"><option value="patio">Patio or yard</option><option value="balcony">Balcony</option><option value="roof">Flat roof or carport</option><option value="other">Somewhere else</option><option value="not-sure">Not sure</option></select></div>
         </div>
         <div class="row">
           <div><label for="f-facing">Which way does it face?</label>
@@ -1298,10 +1289,10 @@ footer p + p{margin-top:12px}
         <div class="row">
           <div><label for="f-units">Number of homes</label><input class="input" id="f-units" name="units" type="number" inputmode="numeric" min="1"></div>
           <div><label for="f-concern">Main concern</label>
-            <select class="input" id="f-concern" name="concern"><option value="appearance">Appearance</option><option value="mounting">Mounting and railings</option><option value="electrical">Electrical safety</option><option value="demand">Resident demand</option><option value="other">Something else</option></select></div>
+            <select class="input" id="f-concern" name="concern"><option value="appearance">Appearance</option><option value="mounting">Placement and mounting</option><option value="electrical">Electrical safety</option><option value="demand">Resident demand</option><option value="other">Something else</option></select></div>
         </div>
       </div>
-      <div><label for="f-notes">Anything we should know? <span style="opacity:.6">(optional)</span></label><textarea class="input" id="f-notes" name="notes" rows="3" placeholder="Shade from trees or buildings, railing type, existing policies..."></textarea></div>
+      <div><label for="f-notes">Anything we should know? <span style="opacity:.6">(optional)</span></label><textarea class="input" id="f-notes" name="notes" rows="3" placeholder="Shade from trees or buildings, space size, existing policies..."></textarea></div>
       <input type="hidden" name="kit" id="f-kit">
       <input type="hidden" name="individual_parts" id="f-parts">
       <input type="hidden" name="kit_total" id="f-total">
@@ -1330,7 +1321,7 @@ footer p + p{margin-top:12px}
       <p>Plug-in solar and HOA community standards for <span data-bind="brand.serviceArea">San Diego County</span>.</p>
       <p>Savings shown are estimates. Actual results vary with sunlight, placement, your electricity use and your rate plan.</p>
       <p>Whether a plug-in solar system may be used at a given address depends on state law, local electrical and building codes, your utility, and your lease or HOA rules. Installation is available on request. Nothing here is legal advice.</p>
-      <p>CraftStrom is a trademark of its owner. Product specs are from the manufacturer and may change.</p>
+      <p>Mango Power is a trademark of Mango Power Tech Inc. Product photos are from Mango Power. Product specs and listings are from the manufacturer and may change.</p>
       <p>Some images on this site, including illustrations and background graphics, were created with AI image tools in May 2026. They are for illustration only and may not accurately show a product's exact appearance, color, size, mounting or installed look. Rely on the written specifications and on what we confirm with you before you order.</p>
       <p>&copy; <span id="yr"></span> Terrace Solar</p>
     </div>
@@ -1340,7 +1331,7 @@ footer p + p{margin-top:12px}
 <!-- Mobile sticky buy bar -->
 <div class="buybar" id="buybar" aria-label="Your selected kit">
   <a class="icon-btn js-sms" href="#" aria-label="Text us at (619) 961-7234"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></a>
-  <div class="bb-info"><div class="bb-name" id="bbName">Featherweight 1,200 W</div><div class="bb-total" id="bbTotal">$0</div></div>
+  <div class="bb-info"><div class="bb-name" id="bbName">Mango Power S 1,200 W</div><div class="bb-total" id="bbTotal">$0</div></div>
   <a class="btn btn-sun js-check" href="#check" data-cta="short">Verify my home</a>
 </div>
 
@@ -1437,6 +1428,9 @@ footer p + p{margin-top:12px}
   function batteryOpt(l, kwh){ return l.battery ? l.battery.options.filter(function(o){ return o.kwh === kwh; })[0] : null; }
   function batteryPrice(lineId){ var o = batteryOpt(lineById[lineId], state.battery[lineId]); return o ? o.price : 0; }
   function totalFor(lineId){ return sizeOf(lineId).price + batteryPrice(lineId); }
+  function compareFor(lineId){ var s = sizeOf(lineId); return s.compareAt && s.compareAt > s.price ? s.compareAt + batteryPrice(lineId) : 0; }
+  function priceHtml(lineId){ var w = compareFor(lineId), t = totalFor(lineId); return (w ? '<s class="was"><span class="sr">Regular price </span>' + money(w) + '</s><span class="sr">Sale price </span>' : "") + money(t); }
+  function saveHtml(lineId){ var w = compareFor(lineId); return w ? '<span class="save-tag">Save ' + money(w - totalFor(lineId)) + '</span>' : ""; }
   function kitName(lineId){
     var l = lineById[lineId], s = sizeOf(lineId), k = state.battery[lineId];
     return l.name + " " + s.label + (k ? " + " + k + " kWh battery" : "");
@@ -1500,7 +1494,7 @@ footer p + p{margin-top:12px}
           sizesHtml +
           '<details class="box box-fold"' + (window.innerWidth >= 900 ? " open" : "") + '><summary>What\'s in the box</summary><ul class="box-list">' + s.contents.map(function(c){ return "<li>" + esc(c) + "</li>"; }).join("") + '</ul></details>' +
           battHtml +
-          '<div class="kit-foot"><div><div class="price">' + money(totalFor(l.id)) + '</div><p class="price-note">Easy self-install, or professional installation from ' + money(C.install.startingPrice) + '</p></div>' +
+          '<div class="kit-foot"><div><div class="price">' + priceHtml(l.id) + '</div><div class="save-wrap">' + saveHtml(l.id) + '</div><p class="price-note">Set it up yourself, or get professional installation from ' + money(C.install.startingPrice) + '</p></div>' +
             (C.lines.length > 1 ? '<button class="btn ' + (sel ? "btn-sun" : "btn-ghost") + '" type="button" data-select="' + l.id + '" aria-pressed="' + sel + '">' + (sel ? "Selected" : "Select this kit") + '</button>' : '<a class="btn btn-sun js-check kit-verify" href="#check">Verify this kit for my home</a>') + '</div>' +
         '</div>';
       grid.appendChild(card);
@@ -1518,7 +1512,8 @@ footer p + p{margin-top:12px}
   function updateCard(id){
     var l = lineById[id], s = sizeOf(id), card = document.querySelector('[data-card="' + id + '"]');
     if (!card) return;
-    var priceEl = card.querySelector(".price"); if (priceEl) priceEl.textContent = money(totalFor(id));
+    var priceEl = card.querySelector(".price"); if (priceEl) priceEl.innerHTML = priceHtml(id);
+    var saveEl = card.querySelector(".save-wrap"); if (saveEl) saveEl.innerHTML = saveHtml(id);
     if (l.battery) {
       var note = card.querySelector(".bt-note"), opt = batteryOpt(l, state.battery[id]);
       if (note) note.textContent = l.battery.note + (opt ? " Adds " + money(opt.price) + "." : "");
@@ -1549,7 +1544,7 @@ footer p + p{margin-top:12px}
     setSelected();
     var name = kitName(state.line), total = totalFor(state.line);
     $("#sumName").textContent = name;
-    $("#sumPrice").textContent = money(total);
+    $("#sumPrice").innerHTML = priceHtml(state.line);
     $("#sumNote").textContent = C.purchase.onlineCheckout
       ? "Order online and pay securely by card. Delivered to homes in " + C.brand.serviceArea + "."
       : "Next: a free compatibility review. We'll verify this kit works for your home before you buy.";
@@ -1622,10 +1617,9 @@ footer p + p{margin-top:12px}
     $("#planNote").textContent = plan.note;
     if (!M) return;
     var out = $("#calcOut");
-    var space = radio("space"), batt = +radio("cbatt"), disc = radio("disc");
-    var setupKey = space === "window" ? "window" : "balcony";
-    var setup = M.setups[setupKey], sizeId = space === "window" ? "fw-800" : "fw-1200";
-    var l = lineById["featherweight"], z = sizeById[sizeId];
+    var space = radio("space"), batt = 0, disc = radio("disc");
+    var setup = M.setups.stand, sizeId = "ms-1200";
+    var l = lineById["mango-s"], z = sizeById[sizeId];
     // Find the usage level whose estimated bill matches the slider (linear between levels)
     var bills = M.levels.map(function(_, i){ return monthlyBill(i, plan, disc); });
     var i0 = 0, t = 0, n = M.levels.length;
@@ -1657,16 +1651,16 @@ footer p + p{margin-top:12px}
         '<p class="sub">Pays for itself in about ' + Math.round(pbG) + ' years, compared with ' + (pb <= K.paybackMaxYears ? Math.round(pb) + ' years' : 'a longer time') + ' at flat rates.</p>' +
         '<p class="fine">Assumes SDG&amp;E rates rise 4.64% a year, the average increase from 2006 to 2024 (CPUC data). Rates can also fall, and your results will differ.</p></div>';
     }
-    var spaceLabel = { balcony: "balcony", window: "window ledge", patio: "patio or yard" }[space] || space;
+    var spaceLabel = { balcony: "balcony", roof: "flat roof", patio: "patio or yard" }[space] || space;
 
     $("#billKwh").textContent = "About " + (Math.round(kwhMonth / 10) * 10).toLocaleString("en-US") + " kWh a month on " + plan.label;
     var notes = "";
     if (usedShare >= 0.97 && !batt) notes += '<p class="note">Your home uses all the power this kit makes, so a higher bill won\'t raise these savings further. ' + (z.watts >= 1200 ? "1,200 W is the largest plug-in size California allows per home." : "The 1,200 W kit makes more.") + '</p>';
-    else if (usedShare < 0.7 && !batt) notes += '<p class="note">Your home can\'t use about ' + Math.round((1 - usedShare) * 100) + '% of this solar as it\'s made. A battery saves some of it for the evening.</p>';
+    else if (usedShare < 0.7 && !batt) notes += '<p class="note">Your home can\'t use about ' + Math.round((1 - usedShare) * 100) + '% of this solar as it\'s made. Running appliances like the dishwasher or laundry during the day uses more of it.</p>';
     if (batt) notes += '<p class="note">The battery holds midday solar your home can\'t use right away and supplies it in the evening, when SDG&amp;E prices are highest.</p>';
     if (planId === "TOU-ELEC") notes += '<p class="note">TOU-ELEC has no baseline credit, so solar savings are based on the full price of each kWh.</p>';
     if (planId === "EV-TOU-5") notes += '<p class="note">EV-TOU-5 has very cheap overnight power, so most of the value is from daytime and evening use.</p>';
-    if (space === "patio") notes += '<p class="note">Patio or yard: we\'ll confirm the best mounting for your space during your compatibility review.</p>';
+    if (space !== "patio") notes += '<p class="note">' + (space === "roof" ? "Flat roof" : "Balcony") + ': we\'ll confirm there\'s room for the four panels on their stands, and that the spot is suitable, during your compatibility review.</p>';
     if (disc !== "none") notes += '<p class="note">You keep your ' + disc.toUpperCase() + ' discount. Solar savings stack on top of it.</p>';
 
     out.innerHTML =
@@ -1679,9 +1673,9 @@ footer p + p{margin-top:12px}
       growBlock + notes + '<hr>' +
       '<div class="rec"><div><p class="label">Your best match for a ' + spaceLabel + '</p><b>' + esc(l.name) + " " + z.label + (opt ? " + " + batt + " kWh battery" : "") + '</b></div>' +
       '<button type="button" class="btn btn-sun" id="pickRec">See this kit</button></div>' +
-      '<p class="fine">Estimate only, not actual savings. Based on a typical San Diego year of sun, SDG&amp;E ' + esc(plan.label) + ' published rate tables, and a typical daily usage pattern for your bill. Your results depend on sun, shade, placement, when you use power and your plan. Rates are the SDG&amp;E published energy prices. If your generation comes from San Diego Community Power or Clean Energy Alliance, your total price will differ. Price before tax and delivery.</p>';
+      '<p class="fine">Estimate only, not actual savings. Based on a typical San Diego year of sun with panels on their stands facing south or west, SDG&amp;E ' + esc(plan.label) + ' published rate tables, and a typical daily usage pattern for your bill. Your results depend on sun, shade, placement, when you use power and your plan. Rates are the SDG&amp;E published energy prices. If your generation comes from San Diego Community Power or Clean Energy Alliance, your total price will differ. Price before tax and delivery.</p>';
     $("#pickRec").addEventListener("click", function(){
-      state.line = "featherweight"; state.size.featherweight = sizeId; state.battery.featherweight = batt; kitPicked = true; refresh();
+      state.line = "mango-s"; state.size["mango-s"] = sizeId; kitPicked = true; refresh();
       $("#kits").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
     });
   }
@@ -1699,9 +1693,10 @@ footer p + p{margin-top:12px}
     });
   }
   $("#partsGrid").innerHTML = C.products.map(function(p){
-    var icon = p.img.indexOf("icon-") > -1 || /inverter|powermeter/.test(p.img);
+    var icon = p.fit === "contain";
+    var price = typeof p.price === "number" ? (p.compareAt && p.compareAt > p.price ? '<s class="was"><span class="sr">Regular price </span>' + money(p.compareAt) + '</s><span class="sr">Sale price </span>' : "") + money(p.price) : esc(p.price || "Ask for pricing");
     return '<li class="part" data-part="' + p.id + '"><div class="part-fig"><img src="' + esc(p.img) + '" alt="' + esc(p.name) + '"' + (icon ? ' class="contain"' : '') + ' loading="lazy" decoding="async"></div>' +
-      '<div class="part-body"><h4>' + esc(p.name) + '</h4><p>' + esc(p.desc) + '</p><p class="part-price">' + esc(p.price || "Ask for pricing") + '</p>' +
+      '<div class="part-body"><h4>' + esc(p.name) + '</h4><p>' + esc(p.desc) + '</p><p class="part-price">' + price + '</p>' +
       '<button type="button" class="btn btn-ghost" aria-pressed="false">Add to request</button></div></li>';
   }).join("");
   $$(".part .btn").forEach(function(b){ b.addEventListener("click", function(){

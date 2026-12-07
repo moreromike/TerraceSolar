@@ -23,5 +23,5 @@ then compact it into `assets/data/solar-model.json` (see the commit that added t
 - Load patterns (low / medium / high daytime use) are illustrative, not measured.
 - Shade derates: some = 20%, a lot = 45%.
 - Battery: 90% usable, ~90% round trip, charges only from solar the home can't use, discharges 4 pm to midnight
-  up to the kit's inverter capacity. Confirm against CraftStrom's battery documentation.
+  up to the kit's inverter capacity. (Legacy: the Mango Power S kit has no paired battery; calc-model.json now models one 1.2 kW setup on 30-degree stands.)
 - Mango Power S AC capacity assumed equal to its 1,200 W panel rating.

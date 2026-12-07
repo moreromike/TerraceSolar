@@ -1,5 +1,13 @@
 # Terrace Solar — homepage pass 1
 
+> **Update, 2026-12-07: CraftStrom replaced with Mango Power.** The site now sells the
+> Mango Power S 1,200 W plug-in kit (4 x 300 W panels, microinverters, stands, Smart Gateway
+> Lite) and lists the Mango Power E backup power station separately. All CraftStrom photos and
+> the brochure were removed. The current fact ledger is `assets/products/products.json` and
+> `assets/products/SOURCE-MAP.md`. Sections below that mention CraftStrom are history only.
+> Prices match mangopower.com's public prices; never use the dealer cost sheets.
+
+
 Status as of 2026-08-18. Static site, no framework, no dependencies, no build step.
 
 > **Update, 2026-08-23: the scroll-scrubbed film hero described below has been

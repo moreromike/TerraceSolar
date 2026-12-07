@@ -20,11 +20,11 @@ import build_model as bm
 
 LEVELS_KWH = [120, 160, 200, 250, 300, 375, 450, 550, 650, 800, 950, 1100, 1300, 1500]  # monthly household use
 SETUPS = {  # space -> (kW, tilt key); results average south- and west-facing
-    "balcony": (1.2, "upright"),
-    "window": (0.8, "steep"),
+    # Mango Power S 1,200 W kit: four 300 W panels on their angled stands (modeled at 30 degrees)
+    "stand": (1.2, "stand"),
 }
 FACES = ["south", "west"]
-BATTS = [0, 1, 2, 4]
+BATTS = [0]  # the Mango Power S kit has no paired battery
 
 
 def groups(start_std, hour, weekend, summer):
@@ -70,7 +70,7 @@ def main(weather_dir, out_path):
     for space, (kw, tilt) in SETUPS.items():
         for face in FACES:
             prod_kw[(space, face)] = bm.per_kw_ac(f"{weather_dir}/{bm.WEATHER['coastal']}", bm.TILTS[tilt], bm.AZIMUTHS[face], start_std)
-    out = {"version": "2026-10-23", "groups": keys, "levels": LEVELS_KWH, "batts": BATTS,
+    out = {"version": "2026-12-07", "groups": keys, "levels": LEVELS_KWH, "batts": BATTS,
            "weather": "CEC CZ2010 Climate Zone 7, San Diego Lindbergh Field", "faces": FACES,
            "load": [], "setups": {}}
     for lvl in LEVELS_KWH:

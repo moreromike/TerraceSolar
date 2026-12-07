@@ -5,6 +5,8 @@ description: Build and iterate the Terrace Solar retail website and hero media f
 
 # Terrace Solar: zero-to-retail master loop
 
+> **As of 2026-12-07 the product is Mango Power, not CraftStrom.** Use `assets/products/products.json` and `SOURCE-MAP.md` as the source of truth; the CraftStrom brochure is gone. Prices match mangopower.com public prices only.
+
 Own the project from source audit through a deployable, conversion-ready storefront. Work autonomously in small verified passes. Preserve user work and ask only when a missing business decision would materially change the result.
 
 ## Source of truth
